@@ -1,2 +1,0 @@
-PASS: addroundkey
-tb/tb_addroundkey.v:13: $finish called at 1000 (1ps)

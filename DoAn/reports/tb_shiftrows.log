@@ -1,2 +1,0 @@
-PASS: shiftrows
-tb/tb_shiftrows.v:12: $finish called at 1000 (1ps)

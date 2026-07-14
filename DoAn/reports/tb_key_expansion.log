@@ -1,2 +1,0 @@
-PASS: key_expansion
-tb/tb_key_expansion.v:19: $finish called at 3000 (1ps)
