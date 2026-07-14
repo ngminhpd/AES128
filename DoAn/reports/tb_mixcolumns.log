@@ -1,0 +1,2 @@
+PASS: mixcolumns
+tb/tb_mixcolumns.v:12: $finish called at 1000 (1ps)

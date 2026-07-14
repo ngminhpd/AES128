@@ -1,0 +1,41 @@
+Reading technology LEF file at '/home/quan/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__min.tlef'…
+[INFO ODB-0227] LEF file: /home/quan/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__min.tlef, created 14 layers, 25 vias
+Reading cell LEF file at '/home/quan/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef'…
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /home/quan/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef at line 2.
+
+[INFO ODB-0227] LEF file: /home/quan/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef, created 4 library cells
+Reading cell LEF file at '/home/quan/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef'…
+[WARNING ODB-0220] WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+The NOWIREEXTENSIONATPIN statement will be ignored. See file /home/quan/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef at line 2.
+
+[INFO ODB-0227] LEF file: /home/quan/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef, created 437 library cells
+[INFO ODB-0127] Reading DEF file: /home/quan/openlane2/DoAn/openlane/runs/RUN_2026-07-14_14-40-18/53-odb-cellfrequencytables/aes_top.def
+[INFO ODB-0128] Design: aes_top
+[INFO ODB-0130]     Created 391 pins.
+[INFO ODB-0131]     Created 44036 components and 225571 component-terminals.
+[INFO ODB-0132]     Created 2 special nets and 169190 connections.
+[INFO ODB-0133]     Created 11110 nets and 56305 connections.
+[INFO ODB-0134] Finished DEF file: /home/quan/openlane2/DoAn/openlane/runs/RUN_2026-07-14_14-40-18/53-odb-cellfrequencytables/aes_top.def
+Using RCX ruleset '/home/quan/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/rules.openrcx.sky130A.min.calibre'…
+[INFO RCX-0431] Defined process_corner CURRENT_CORNER with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner CURRENT_CORNER
+[INFO RCX-0435] Reading extraction model file /home/quan/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.tech/openlane/rules.openrcx.sky130A.min.calibre ...
+[INFO RCX-0436] RC segment generation aes_top (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 80361 rc segments
+[INFO RCX-0439] Coupling Cap extraction aes_top ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 51% of 133420 wires extracted
+[INFO RCX-0442] 100% of 133420 wires extracted
+[INFO RCX-0045] Extract 11110 nets, 91464 rsegs, 91464 caps, 176925 ccs
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+Updating metrics…
+Cell type report:                       Count       Area
+  Fill cell                             15216  103152.68
+  Tap cell                               3477    4350.42
+  Antenna cell                          14416   36074.60
+  Standard cell                         10927   99421.60
+  Total                                 44036  242999.31
+Writing extracted parasitics to '/home/quan/openlane2/DoAn/openlane/runs/RUN_2026-07-14_14-40-18/54-openroad-rcx/min/aes_top.min.spef'…
+[INFO RCX-0443] 11110 nets finished

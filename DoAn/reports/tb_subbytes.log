@@ -1,0 +1,2 @@
+PASS: subbytes
+tb/tb_subbytes.v:28: $finish called at 1000 (1ps)

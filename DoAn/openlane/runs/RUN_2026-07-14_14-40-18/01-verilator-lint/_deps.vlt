@@ -1,0 +1,5 @@
+`verilator_config
+lint_off -rule DECLFILENAME
+lint_off -rule EOFNEWLINE
+lint_off -rule UNDRIVEN -file "/home/quan/openlane2/DoAn/openlane/runs/RUN_2026-07-14_14-40-18/tmp/36f92768e6d142c4b30770b06616ca9a.bb.v"
+lint_off -rule UNUSEDSIGNAL -file "/home/quan/openlane2/DoAn/openlane/runs/RUN_2026-07-14_14-40-18/tmp/36f92768e6d142c4b30770b06616ca9a.bb.v"

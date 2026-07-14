@@ -1,0 +1,31 @@
+# VS Code
+.vscode/
+
+# Build outputs
+build/
+dist/
+out/
+bin/
+obj/
+
+# C/C++
+*.o
+*.obj
+*.exe
+*.out
+*.dll
+*.so
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Node.js
+node_modules/
+
+# Environment and secrets
+.env
+.env.*
+*.key
+*.pem

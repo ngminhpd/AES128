@@ -1,0 +1,99 @@
+Reading OpenROAD database at '/home/quan/openlane2/DoAn/openlane/runs/RUN_2026-07-14_14-40-18/20-openroad-generatepdn/aes_top.odb'…
+Reading library file at '/home/quan/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib'…
+Reading design constraints file at '/nix/store/h0ldzjka94yryiq8yxbxmwargpnmwhx6-python3-3.11.9-env/lib/python3.11/site-packages/openlane/scripts/base.sdc'…
+[INFO] Using clock clk…
+[INFO] Setting output delay to: 4.0
+[INFO] Setting input delay to: 4.0
+[INFO] Setting load to: 0.033442
+[INFO] Setting clock uncertainty to: 0.25
+[INFO] Setting clock transition to: 0.1499999999999999944488848768742172978818416595458984375
+[INFO] Setting timing derate to: 5%
++ global_placement -density 0.45 -skip_io -pad_right 0 -pad_left 0 -init_wirelength_coef 0.25
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: (  0.460  2.720 ) um
+[INFO GPL-0004] CoreBBox: (  5.520 10.880 ) ( 499.100 503.200 ) um
+[INFO GPL-0006] NumInstances:             13323
+[INFO GPL-0007] NumPlaceInstances:         9484
+[INFO GPL-0008] NumFixedInstances:         3839
+[INFO GPL-0009] NumDummyInstances:            0
+[INFO GPL-0010] NumNets:                   9743
+[INFO GPL-0011] NumPins:                  39079
+[INFO GPL-0012] DieBBox:  (  0.000  0.000 ) ( 504.750 515.470 ) um
+[INFO GPL-0013] CoreBBox: (  5.520 10.880 ) ( 499.100 503.200 ) um
+[INFO GPL-0016] CoreArea:            242999.306 um^2
+[INFO GPL-0017] NonPlaceInstsArea:     5709.226 um^2
+[INFO GPL-0018] PlaceInstsArea:       97499.760 um^2
+[INFO GPL-0019] Util:                    41.089 %
+[INFO GPL-0020] StdInstsArea:         97499.760 um^2
+[INFO GPL-0021] MacroInstsArea:           0.000 um^2
+[INFO GPL-0031] FillerInit:NumGCells:     10439
+[INFO GPL-0032] FillerInit:NumGNets:       9743
+[INFO GPL-0033] FillerInit:NumGPins:      39079
+[INFO GPL-0023] TargetDensity:            0.450
+[INFO GPL-0024] AvrgPlaceInstArea:       10.280 um^2
+[INFO GPL-0025] IdealBinArea:            22.845 um^2
+[INFO GPL-0026] IdealBinCnt:              10636
+[INFO GPL-0027] TotalBinArea:        242999.306 um^2
+[INFO GPL-0028] BinCnt:        64     64
+[INFO GPL-0029] BinSize: (  7.713  7.693 )
+[INFO GPL-0030] NumBins: 4096
+[NesterovSolve] Iter:    1 overflow: 0.999 HPWL: 24446257
+[NesterovSolve] Iter:   10 overflow: 0.998 HPWL: 15152497
+[NesterovSolve] Iter:   20 overflow: 0.998 HPWL: 15024159
+[NesterovSolve] Iter:   30 overflow: 0.998 HPWL: 14970137
+[NesterovSolve] Iter:   40 overflow: 0.998 HPWL: 14954829
+[NesterovSolve] Iter:   50 overflow: 0.998 HPWL: 14951488
+[NesterovSolve] Iter:   60 overflow: 0.998 HPWL: 14953559
+[NesterovSolve] Iter:   70 overflow: 0.998 HPWL: 14955318
+[NesterovSolve] Iter:   80 overflow: 0.998 HPWL: 14956976
+[NesterovSolve] Iter:   90 overflow: 0.998 HPWL: 14969292
+[NesterovSolve] Iter:  100 overflow: 0.998 HPWL: 15024696
+[NesterovSolve] Iter:  110 overflow: 0.998 HPWL: 15271279
+[NesterovSolve] Iter:  120 overflow: 0.996 HPWL: 16347053
+[NesterovSolve] Iter:  130 overflow: 0.992 HPWL: 19510828
+[NesterovSolve] Iter:  140 overflow: 0.988 HPWL: 25186703
+[NesterovSolve] Iter:  150 overflow: 0.979 HPWL: 32137555
+[NesterovSolve] Iter:  160 overflow: 0.969 HPWL: 38479100
+[NesterovSolve] Iter:  170 overflow: 0.957 HPWL: 44565708
+[NesterovSolve] Iter:  180 overflow: 0.943 HPWL: 52076093
+[NesterovSolve] Iter:  190 overflow: 0.926 HPWL: 61090782
+[NesterovSolve] Iter:  200 overflow: 0.908 HPWL: 71660798
+[NesterovSolve] Iter:  210 overflow: 0.883 HPWL: 83969932
+[NesterovSolve] Iter:  220 overflow: 0.854 HPWL: 96844244
+[NesterovSolve] Iter:  230 overflow: 0.831 HPWL: 110485552
+[NesterovSolve] Iter:  240 overflow: 0.800 HPWL: 123872804
+[NesterovSolve] Iter:  250 overflow: 0.772 HPWL: 137888191
+[NesterovSolve] Iter:  260 overflow: 0.740 HPWL: 151868475
+[NesterovSolve] Iter:  270 overflow: 0.703 HPWL: 164663887
+[NesterovSolve] Iter:  280 overflow: 0.666 HPWL: 176817667
+[NesterovSolve] Iter:  290 overflow: 0.630 HPWL: 187931105
+[NesterovSolve] Iter:  300 overflow: 0.592 HPWL: 198157198
+[NesterovSolve] Iter:  310 overflow: 0.553 HPWL: 208599625
+[NesterovSolve] Iter:  320 overflow: 0.510 HPWL: 216232630
+[NesterovSolve] Iter:  330 overflow: 0.472 HPWL: 225027277
+[NesterovSolve] Iter:  340 overflow: 0.430 HPWL: 232444919
+[NesterovSolve] Iter:  350 overflow: 0.378 HPWL: 242322973
+[NesterovSolve] Iter:  360 overflow: 0.328 HPWL: 250453075
+[NesterovSolve] Iter:  370 overflow: 0.276 HPWL: 258091854
+[NesterovSolve] Iter:  380 overflow: 0.226 HPWL: 265655018
+[NesterovSolve] Iter:  390 overflow: 0.186 HPWL: 271979035
+[NesterovSolve] Iter:  400 overflow: 0.154 HPWL: 276574982
+[NesterovSolve] Iter:  410 overflow: 0.127 HPWL: 280116619
+[NesterovSolve] Iter:  420 overflow: 0.104 HPWL: 282722194
+[NesterovSolve] Finished with Overflow: 0.099028
+[INFO] Setting RC values…
+Setting global connections for newly added cells…
+[INFO] Setting global connections...
+Updating metrics…
+Cell type report:                       Count       Area
+  Fill cell                               362    1358.80
+  Tap cell                               3477    4350.42
+  Inverter                                169     634.36
+  Sequential cell                         391   10273.60
+  Multi-Input combinational cell         8924   86591.80
+  Total                                 13323  103208.99
+Writing OpenROAD database to '/home/quan/openlane2/DoAn/openlane/runs/RUN_2026-07-14_14-40-18/23-openroad-globalplacementskipio/aes_top.odb'…
+Writing netlist to '/home/quan/openlane2/DoAn/openlane/runs/RUN_2026-07-14_14-40-18/23-openroad-globalplacementskipio/aes_top.nl.v'…
+Writing powered netlist to '/home/quan/openlane2/DoAn/openlane/runs/RUN_2026-07-14_14-40-18/23-openroad-globalplacementskipio/aes_top.pnl.v'…
+Writing layout to '/home/quan/openlane2/DoAn/openlane/runs/RUN_2026-07-14_14-40-18/23-openroad-globalplacementskipio/aes_top.def'…
+Writing timing constraints to '/home/quan/openlane2/DoAn/openlane/runs/RUN_2026-07-14_14-40-18/23-openroad-globalplacementskipio/aes_top.sdc'…

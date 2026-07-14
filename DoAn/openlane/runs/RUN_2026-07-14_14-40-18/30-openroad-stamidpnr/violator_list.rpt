@@ -1,0 +1,19 @@
+
+===========================================================================
+Violator List
+============================================================================
+[hold in-reg] key[17] -> _18460_/D : -0.116894
+[hold in-reg] key[23] -> _18466_/D : -0.078824
+[hold in-reg] key[22] -> _18465_/D : -0.051188
+[hold in-reg] key[29] -> _18472_/D : -0.023382
+[hold in-reg] key[6] -> _18449_/D : -0.020728
+[hold in-reg] key[4] -> _18447_/D : -0.019690
+[hold in-reg] key[31] -> _18474_/D : -0.015924
+[hold in-reg] key[11] -> _18454_/D : -0.012784
+[hold in-reg] key[12] -> _18455_/D : -0.002371
+Writing metric timing__hold_vio__count__corner:nom_tt_025C_1v80: 9
+Writing metric timing__hold_r2r__ws__corner:nom_tt_025C_1v80: 0.506461
+Writing metric timing__hold_r2r_vio__count__corner:nom_tt_025C_1v80: 0
+Writing metric timing__setup_vio__count__corner:nom_tt_025C_1v80: 0
+Writing metric timing__setup_r2r__ws__corner:nom_tt_025C_1v80: 7.322037
+Writing metric timing__setup_r2r_vio__count__corner:nom_tt_025C_1v80: 0

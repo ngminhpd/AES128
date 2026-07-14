@@ -1,0 +1,2 @@
+PASS: sbox basic vectors
+tb/tb_sbox_basic.v:39: $finish called at 6000 (1ps)

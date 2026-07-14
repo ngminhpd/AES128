@@ -1,0 +1,2 @@
+PASS: aes_round normal round
+tb/tb_round.v:38: $finish called at 1000 (1ps)
