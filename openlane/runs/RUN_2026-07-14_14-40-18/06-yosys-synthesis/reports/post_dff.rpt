@@ -1,0 +1,40 @@
+138. Printing statistics.
+
+=== aes_top ===
+
+   Number of wires:              10633
+   Number of wire bits:          11656
+   Number of public wires:          14
+   Number of public wire bits:     783
+   Number of ports:                  8
+   Number of port bits:            389
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              11397
+     $_ANDNOT_                     888
+     $_AND_                         67
+     $_MUX_                       7814
+     $_NAND_                       123
+     $_NOR_                        136
+     $_NOT_                        386
+     $_ORNOT_                       86
+     $_OR_                         522
+     $_XNOR_                       103
+     $_XOR_                        881
+     sky130_fd_sc_hd__dfrtp_2      391
+
+   Area for cell type $_NOT_ is unknown!
+   Area for cell type $_AND_ is unknown!
+   Area for cell type $_NAND_ is unknown!
+   Area for cell type $_OR_ is unknown!
+   Area for cell type $_NOR_ is unknown!
+   Area for cell type $_XOR_ is unknown!
+   Area for cell type $_XNOR_ is unknown!
+   Area for cell type $_ANDNOT_ is unknown!
+   Area for cell type $_ORNOT_ is unknown!
+   Area for cell type $_MUX_ is unknown!
+
+   Chip area for module '\aes_top': 10273.603200
+     of which used for sequential elements: 10273.603200 (100.00%)
+

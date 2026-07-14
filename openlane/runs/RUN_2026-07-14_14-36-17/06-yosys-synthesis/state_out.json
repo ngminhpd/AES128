@@ -1,0 +1,31 @@
+{
+    "nl": "/home/quan/openlane2/DoAn/openlane/runs/RUN_2026-07-14_14-36-17/06-yosys-synthesis/aes_top.nl.v",
+    "pnl": null,
+    "pnl-sdf-friendly": null,
+    "pnl-npc": null,
+    "def": null,
+    "lef": null,
+    "openroad-lef": null,
+    "odb": null,
+    "sdc": null,
+    "sdf": null,
+    "spef": null,
+    "lib": null,
+    "spice": null,
+    "mag": null,
+    "gds": null,
+    "mag_gds": null,
+    "klayout_gds": null,
+    "json_h": "/home/quan/openlane2/DoAn/openlane/runs/RUN_2026-07-14_14-36-17/05-yosys-jsonheader/aes_top.h.json",
+    "vh": null,
+    "metrics": {
+        "design__lint_error__count": 0,
+        "design__lint_timing_construct__count": 0,
+        "design__lint_warning__count": 441,
+        "design__inferred_latch__count": 0,
+        "design__instance__count": 9484,
+        "design__instance__area": 97499.76,
+        "design__instance_unmapped__count": 0,
+        "synthesis__check_error__count": 0
+    }
+}
