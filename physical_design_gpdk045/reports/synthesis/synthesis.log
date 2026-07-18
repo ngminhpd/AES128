@@ -1,0 +1,1434 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2024  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 17.0.6 -fPIC -O3)
+Loaded SDC plugin
+
+-- Executing script file `synthesis/synth_aes.ys' --
+
+1. Executing Liberty frontend: /home/quan/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+Imported 428 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: rtl/sbox.v
+Parsing SystemVerilog input from `rtl/sbox.v' to AST representation.
+Generating RTLIL representation for module `\sbox'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/addroundkey.v
+Parsing SystemVerilog input from `rtl/addroundkey.v' to AST representation.
+Generating RTLIL representation for module `\addroundkey'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/subbytes.v
+Parsing SystemVerilog input from `rtl/subbytes.v' to AST representation.
+Generating RTLIL representation for module `\subbytes'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/shiftrows.v
+Parsing SystemVerilog input from `rtl/shiftrows.v' to AST representation.
+Generating RTLIL representation for module `\shiftrows'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/mixcolumns.v
+Parsing SystemVerilog input from `rtl/mixcolumns.v' to AST representation.
+Generating RTLIL representation for module `\mixcolumns'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/key_expansion.v
+Parsing SystemVerilog input from `rtl/key_expansion.v' to AST representation.
+Generating RTLIL representation for module `\key_expansion'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: rtl/round.v
+Parsing SystemVerilog input from `rtl/round.v' to AST representation.
+Generating RTLIL representation for module `\aes_round'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: rtl/controller.v
+Parsing SystemVerilog input from `rtl/controller.v' to AST representation.
+Generating RTLIL representation for module `\controller'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: rtl/aes_top.v
+Parsing SystemVerilog input from `rtl/aes_top.v' to AST representation.
+Generating RTLIL representation for module `\aes_top'.
+Successfully finished Verilog frontend.
+
+11. Executing HIERARCHY pass (managing design hierarchy).
+
+11.1. Analyzing design hierarchy..
+Top module:  \aes_top
+Used module:     \aes_round
+Used module:         \addroundkey
+Used module:         \mixcolumns
+Used module:         \shiftrows
+Used module:         \subbytes
+Used module:             \sbox
+Used module:     \key_expansion
+Used module:     \controller
+
+11.2. Analyzing design hierarchy..
+Top module:  \aes_top
+Used module:     \aes_round
+Used module:         \addroundkey
+Used module:         \mixcolumns
+Used module:         \shiftrows
+Used module:         \subbytes
+Used module:             \sbox
+Used module:     \key_expansion
+Used module:     \controller
+Removed 0 unused modules.
+
+12. Executing PROC pass (convert processes to netlists).
+
+12.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+12.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $proc$rtl/aes_top.v:58$306 in module aes_top.
+Marked 3 switch rules as full_case in process $proc$rtl/controller.v:39$304 in module controller.
+Marked 3 switch rules as full_case in process $proc$rtl/controller.v:23$297 in module controller.
+Marked 1 switch rules as full_case in process $proc$rtl/key_expansion.v:0$291 in module key_expansion.
+Removed 1 dead cases from process $proc$rtl/sbox.v:6$1 in module sbox.
+Marked 1 switch rules as full_case in process $proc$rtl/sbox.v:6$1 in module sbox.
+Removed a total of 1 dead cases.
+
+12.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 135 assignments to connections.
+
+12.4. Executing PROC_INIT pass (extract init attributes).
+
+12.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\aes_top.$proc$rtl/aes_top.v:58$306'.
+Found async reset \rst_n in `\controller.$proc$rtl/controller.v:23$297'.
+
+12.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 2 switches.
+<suppressed ~10 debug messages>
+
+12.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\aes_top.$proc$rtl/aes_top.v:58$306'.
+     1/3: $0\key_reg[127:0]
+     2/3: $0\state_reg[127:0]
+     3/3: $0\ciphertext[127:0]
+Creating decoders for process `\controller.$proc$rtl/controller.v:39$304'.
+     1/10: $3\next_state[2:0]
+     2/10: $2\next_state[2:0]
+     3/10: $2\load_input[0:0]
+     4/10: $1\next_state[2:0]
+     5/10: $1\load_input[0:0]
+     6/10: $1\busy[0:0]
+     7/10: $1\done[0:0]
+     8/10: $1\do_round[0:0]
+     9/10: $1\do_initial_addkey[0:0]
+    10/10: $1\final_round[0:0]
+Creating decoders for process `\controller.$proc$rtl/controller.v:23$297'.
+     1/2: $0\state[2:0]
+     2/2: $0\round_index[3:0]
+Creating decoders for process `\key_expansion.$proc$rtl/key_expansion.v:0$291'.
+     1/1: $1\rcon$func$rtl/key_expansion.v:38$285.$result[7:0]$295
+Creating decoders for process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+Creating decoders for process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+Creating decoders for process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+Creating decoders for process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+Creating decoders for process `\shiftrows.$proc$rtl/shiftrows.v:0$3'.
+Creating decoders for process `\sbox.$proc$rtl/sbox.v:6$1'.
+     1/1: $1\out[7:0]
+
+12.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\controller.\final_round' from process `\controller.$proc$rtl/controller.v:39$304'.
+No latch inferred for signal `\controller.\load_input' from process `\controller.$proc$rtl/controller.v:39$304'.
+No latch inferred for signal `\controller.\do_initial_addkey' from process `\controller.$proc$rtl/controller.v:39$304'.
+No latch inferred for signal `\controller.\do_round' from process `\controller.$proc$rtl/controller.v:39$304'.
+No latch inferred for signal `\controller.\busy' from process `\controller.$proc$rtl/controller.v:39$304'.
+No latch inferred for signal `\controller.\done' from process `\controller.$proc$rtl/controller.v:39$304'.
+No latch inferred for signal `\controller.\next_state' from process `\controller.$proc$rtl/controller.v:39$304'.
+No latch inferred for signal `\key_expansion.\rcon$func$rtl/key_expansion.v:38$284.$result' from process `\key_expansion.$proc$rtl/key_expansion.v:0$291'.
+No latch inferred for signal `\key_expansion.\rcon$func$rtl/key_expansion.v:38$285.$result' from process `\key_expansion.$proc$rtl/key_expansion.v:0$291'.
+No latch inferred for signal `\key_expansion.\rcon$func$rtl/key_expansion.v:38$285.r' from process `\key_expansion.$proc$rtl/key_expansion.v:0$291'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:36$7.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:36$35.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:36$35.c' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:36$35.a0' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:36$35.a1' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:36$35.a2' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:36$35.a3' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:36$35.r0' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:36$35.r1' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:36$35.r2' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:36$35.r3' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:24$36.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:24$36.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:24$37.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:24$37.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:25$38.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:25$38.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:25$39.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:25$39.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:26$40.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:26$40.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:26$41.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:26$41.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:27$42.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:27$42.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:27$43.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:27$43.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:35$6.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:35$26.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:35$26.c' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:35$26.a0' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:35$26.a1' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:35$26.a2' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:35$26.a3' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:35$26.r0' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:35$26.r1' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:35$26.r2' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:35$26.r3' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:24$27.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:24$27.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:24$28.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:24$28.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:25$29.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:25$29.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:25$30.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:25$30.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:26$31.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:26$31.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:26$32.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:26$32.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:27$33.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:27$33.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:27$34.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:27$34.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:34$5.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:34$17.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:34$17.c' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:34$17.a0' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:34$17.a1' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:34$17.a2' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:34$17.a3' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:34$17.r0' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:34$17.r1' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:34$17.r2' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:34$17.r3' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:24$18.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:24$18.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:24$19.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:24$19.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:25$20.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:25$20.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:25$21.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:25$21.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:26$22.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:26$22.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:26$23.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:26$23.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:27$24.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:27$24.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:27$25.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:27$25.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:33$4.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:33$8.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:33$8.c' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:33$8.a0' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:33$8.a1' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:33$8.a2' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:33$8.a3' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:33$8.r0' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:33$8.r1' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:33$8.r2' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\mix_one_column$func$rtl/mixcolumns.v:33$8.r3' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:24$9.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:24$9.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:24$10.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:24$10.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:25$11.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:25$11.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:25$12.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:25$12.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:26$13.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:26$13.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:26$14.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:26$14.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:27$15.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:27$15.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:27$16.$result' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\mixcolumns.\xtime$func$rtl/mixcolumns.v:27$16.a' from process `\mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+No latch inferred for signal `\shiftrows.\b[0]' from process `\shiftrows.$proc$rtl/shiftrows.v:0$3'.
+No latch inferred for signal `\shiftrows.\b[1]' from process `\shiftrows.$proc$rtl/shiftrows.v:0$3'.
+No latch inferred for signal `\shiftrows.\b[2]' from process `\shiftrows.$proc$rtl/shiftrows.v:0$3'.
+No latch inferred for signal `\shiftrows.\b[3]' from process `\shiftrows.$proc$rtl/shiftrows.v:0$3'.
+No latch inferred for signal `\shiftrows.\b[4]' from process `\shiftrows.$proc$rtl/shiftrows.v:0$3'.
+No latch inferred for signal `\shiftrows.\b[5]' from process `\shiftrows.$proc$rtl/shiftrows.v:0$3'.
+No latch inferred for signal `\shiftrows.\b[6]' from process `\shiftrows.$proc$rtl/shiftrows.v:0$3'.
+No latch inferred for signal `\shiftrows.\b[7]' from process `\shiftrows.$proc$rtl/shiftrows.v:0$3'.
+No latch inferred for signal `\shiftrows.\b[8]' from process `\shiftrows.$proc$rtl/shiftrows.v:0$3'.
+No latch inferred for signal `\shiftrows.\b[9]' from process `\shiftrows.$proc$rtl/shiftrows.v:0$3'.
+No latch inferred for signal `\shiftrows.\b[10]' from process `\shiftrows.$proc$rtl/shiftrows.v:0$3'.
+No latch inferred for signal `\shiftrows.\b[11]' from process `\shiftrows.$proc$rtl/shiftrows.v:0$3'.
+No latch inferred for signal `\shiftrows.\b[12]' from process `\shiftrows.$proc$rtl/shiftrows.v:0$3'.
+No latch inferred for signal `\shiftrows.\b[13]' from process `\shiftrows.$proc$rtl/shiftrows.v:0$3'.
+No latch inferred for signal `\shiftrows.\b[14]' from process `\shiftrows.$proc$rtl/shiftrows.v:0$3'.
+No latch inferred for signal `\shiftrows.\b[15]' from process `\shiftrows.$proc$rtl/shiftrows.v:0$3'.
+No latch inferred for signal `\sbox.\out' from process `\sbox.$proc$rtl/sbox.v:6$1'.
+
+12.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\aes_top.\ciphertext' using process `\aes_top.$proc$rtl/aes_top.v:58$306'.
+  created $adff cell `$procdff$420' with positive edge clock and positive level reset.
+Creating register for signal `\aes_top.\state_reg' using process `\aes_top.$proc$rtl/aes_top.v:58$306'.
+  created $adff cell `$procdff$425' with positive edge clock and positive level reset.
+Creating register for signal `\aes_top.\key_reg' using process `\aes_top.$proc$rtl/aes_top.v:58$306'.
+  created $adff cell `$procdff$430' with positive edge clock and positive level reset.
+Creating register for signal `\controller.\round_index' using process `\controller.$proc$rtl/controller.v:23$297'.
+  created $adff cell `$procdff$435' with positive edge clock and positive level reset.
+Creating register for signal `\controller.\state' using process `\controller.$proc$rtl/controller.v:23$297'.
+  created $adff cell `$procdff$440' with positive edge clock and positive level reset.
+
+12.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+12.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 4 empty switches in `\aes_top.$proc$rtl/aes_top.v:58$306'.
+Removing empty process `aes_top.$proc$rtl/aes_top.v:58$306'.
+Found and cleaned up 3 empty switches in `\controller.$proc$rtl/controller.v:39$304'.
+Removing empty process `controller.$proc$rtl/controller.v:39$304'.
+Found and cleaned up 3 empty switches in `\controller.$proc$rtl/controller.v:23$297'.
+Removing empty process `controller.$proc$rtl/controller.v:23$297'.
+Found and cleaned up 1 empty switch in `\key_expansion.$proc$rtl/key_expansion.v:0$291'.
+Removing empty process `key_expansion.$proc$rtl/key_expansion.v:0$291'.
+Removing empty process `mixcolumns.$proc$rtl/mixcolumns.v:0$224'.
+Removing empty process `mixcolumns.$proc$rtl/mixcolumns.v:0$164'.
+Removing empty process `mixcolumns.$proc$rtl/mixcolumns.v:0$104'.
+Removing empty process `mixcolumns.$proc$rtl/mixcolumns.v:0$44'.
+Removing empty process `shiftrows.$proc$rtl/shiftrows.v:0$3'.
+Found and cleaned up 1 empty switch in `\sbox.$proc$rtl/sbox.v:6$1'.
+Removing empty process `sbox.$proc$rtl/sbox.v:6$1'.
+Cleaned up 12 empty switches.
+
+12.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module aes_top.
+<suppressed ~6 debug messages>
+Optimizing module controller.
+<suppressed ~10 debug messages>
+Optimizing module aes_round.
+Optimizing module key_expansion.
+Optimizing module mixcolumns.
+<suppressed ~32 debug messages>
+Optimizing module shiftrows.
+Optimizing module subbytes.
+Optimizing module addroundkey.
+Optimizing module sbox.
+
+13. Executing FLATTEN pass (flatten design).
+Deleting now unused module controller.
+Deleting now unused module aes_round.
+Deleting now unused module key_expansion.
+Deleting now unused module mixcolumns.
+Deleting now unused module shiftrows.
+Deleting now unused module subbytes.
+Deleting now unused module addroundkey.
+Deleting now unused module sbox.
+<suppressed ~28 debug messages>
+
+14. Executing OPT pass (performing simple optimizations).
+
+14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module aes_top.
+
+14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\aes_top'.
+<suppressed ~102 debug messages>
+Removed a total of 34 cells.
+
+14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \aes_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $flatten\u_controller.$procmux$348.
+    dead port 2/2 on $mux $flatten\u_controller.$procmux$358.
+    dead port 2/2 on $mux $flatten\u_controller.$procmux$368.
+Removed 3 multiplexer ports.
+<suppressed ~12 debug messages>
+
+14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \aes_top.
+    New ctrl vector for $pmux cell $flatten\u_controller.$procmux$385: $auto$opt_reduce.cc:134:opt_pmux$470
+    New ctrl vector for $pmux cell $flatten\u_controller.$procmux$393: $auto$opt_reduce.cc:134:opt_pmux$472
+  Optimizing cells in module \aes_top.
+Performed a total of 2 changes.
+
+14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\aes_top'.
+Removed a total of 0 cells.
+
+14.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $procdff$430 ($adff) from module aes_top (D = $procmux$322_Y, Q = \key_reg).
+Adding EN signal on $procdff$420 ($adff) from module aes_top (D = \round_state, Q = \ciphertext).
+Adding EN signal on $procdff$425 ($adff) from module aes_top (D = $procmux$330_Y, Q = \state_reg).
+Adding EN signal on $flatten\u_controller.$procdff$435 ($adff) from module aes_top (D = $flatten\u_controller.$procmux$412_Y, Q = \u_controller.round_index).
+Adding EN signal on $flatten\u_controller.$procdff$440 ($adff) from module aes_top (D = $flatten\u_controller.$procmux$372_Y, Q = \u_controller.state).
+
+14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \aes_top..
+Removed 6 unused cells and 379 unused wires.
+<suppressed ~7 debug messages>
+
+14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module aes_top.
+<suppressed ~3 debug messages>
+
+14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \aes_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \aes_top.
+Performed a total of 0 changes.
+
+14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\aes_top'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+14.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \aes_top..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module aes_top.
+
+14.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+14.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \aes_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+14.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \aes_top.
+Performed a total of 0 changes.
+
+14.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\aes_top'.
+Removed a total of 0 cells.
+
+14.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+14.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \aes_top..
+
+14.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module aes_top.
+
+14.23. Finished OPT passes. (There is nothing left to do.)
+
+15. Executing FSM pass (extract and optimize FSM).
+
+15.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+15.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+15.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+15.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \aes_top..
+
+15.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+15.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+15.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+15.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+16. Executing OPT pass (performing simple optimizations).
+
+16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module aes_top.
+
+16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\aes_top'.
+Removed a total of 0 cells.
+
+16.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \aes_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+16.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \aes_top.
+Performed a total of 0 changes.
+
+16.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\aes_top'.
+Removed a total of 0 cells.
+
+16.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+16.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \aes_top..
+
+16.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module aes_top.
+
+16.9. Finished OPT passes. (There is nothing left to do.)
+
+17. Executing MEMORY pass.
+
+17.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+17.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+17.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+17.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+17.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `$flatten\u_key_expansion.$auto$proc_rom.cc:155:do_switch$309'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_key_expansion.\sb0.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_key_expansion.\sb1.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_key_expansion.\sb2.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_key_expansion.\sb3.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_round.\u_subbytes.\GEN_SBOX[0].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_round.\u_subbytes.\GEN_SBOX[10].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_round.\u_subbytes.\GEN_SBOX[11].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_round.\u_subbytes.\GEN_SBOX[12].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_round.\u_subbytes.\GEN_SBOX[13].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_round.\u_subbytes.\GEN_SBOX[14].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_round.\u_subbytes.\GEN_SBOX[15].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_round.\u_subbytes.\GEN_SBOX[1].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_round.\u_subbytes.\GEN_SBOX[2].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_round.\u_subbytes.\GEN_SBOX[3].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_round.\u_subbytes.\GEN_SBOX[4].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_round.\u_subbytes.\GEN_SBOX[5].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_round.\u_subbytes.\GEN_SBOX[6].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_round.\u_subbytes.\GEN_SBOX[7].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_round.\u_subbytes.\GEN_SBOX[8].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port `$flatten\u_round.\u_subbytes.\GEN_SBOX[9].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': no output FF found.
+Checking read port address `$flatten\u_key_expansion.$auto$proc_rom.cc:155:do_switch$309'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_key_expansion.\sb0.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_key_expansion.\sb1.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_key_expansion.\sb2.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_key_expansion.\sb3.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_round.\u_subbytes.\GEN_SBOX[0].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_round.\u_subbytes.\GEN_SBOX[10].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_round.\u_subbytes.\GEN_SBOX[11].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_round.\u_subbytes.\GEN_SBOX[12].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_round.\u_subbytes.\GEN_SBOX[13].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_round.\u_subbytes.\GEN_SBOX[14].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_round.\u_subbytes.\GEN_SBOX[15].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_round.\u_subbytes.\GEN_SBOX[1].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_round.\u_subbytes.\GEN_SBOX[2].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_round.\u_subbytes.\GEN_SBOX[3].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_round.\u_subbytes.\GEN_SBOX[4].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_round.\u_subbytes.\GEN_SBOX[5].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_round.\u_subbytes.\GEN_SBOX[6].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_round.\u_subbytes.\GEN_SBOX[7].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_round.\u_subbytes.\GEN_SBOX[8].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+Checking read port address `$flatten\u_round.\u_subbytes.\GEN_SBOX[9].u_sbox.$auto$proc_rom.cc:155:do_switch$313'[0] in module `\aes_top': address FF has async set and/or reset, not supported.
+
+17.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \aes_top..
+
+17.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+17.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+17.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \aes_top..
+
+17.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+17.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory $flatten\u_key_expansion.$auto$proc_rom.cc:155:do_switch$309 in module \aes_top:
+  created 16 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 15 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_key_expansion.\sb0.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_key_expansion.\sb1.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_key_expansion.\sb2.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_key_expansion.\sb3.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_round.\u_subbytes.\GEN_SBOX[0].u_sbox.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_round.\u_subbytes.\GEN_SBOX[10].u_sbox.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_round.\u_subbytes.\GEN_SBOX[11].u_sbox.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_round.\u_subbytes.\GEN_SBOX[12].u_sbox.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_round.\u_subbytes.\GEN_SBOX[13].u_sbox.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_round.\u_subbytes.\GEN_SBOX[14].u_sbox.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_round.\u_subbytes.\GEN_SBOX[15].u_sbox.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_round.\u_subbytes.\GEN_SBOX[1].u_sbox.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_round.\u_subbytes.\GEN_SBOX[2].u_sbox.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_round.\u_subbytes.\GEN_SBOX[3].u_sbox.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_round.\u_subbytes.\GEN_SBOX[4].u_sbox.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_round.\u_subbytes.\GEN_SBOX[5].u_sbox.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_round.\u_subbytes.\GEN_SBOX[6].u_sbox.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_round.\u_subbytes.\GEN_SBOX[7].u_sbox.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_round.\u_subbytes.\GEN_SBOX[8].u_sbox.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+Mapping memory $flatten\u_round.\u_subbytes.\GEN_SBOX[9].u_sbox.$auto$proc_rom.cc:155:do_switch$313 in module \aes_top:
+  created 256 $dff cells and 0 static cells of width 8.
+  read interface: 0 $dff and 255 $mux cells.
+  write interface: 0 write mux blocks.
+
+18. Executing OPT pass (performing simple optimizations).
+
+18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module aes_top.
+<suppressed ~3 debug messages>
+
+18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\aes_top'.
+Removed a total of 0 cells.
+
+18.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \aes_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+18.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \aes_top.
+Performed a total of 0 changes.
+
+18.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\aes_top'.
+Removed a total of 0 cells.
+
+18.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+18.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \aes_top..
+Removed 0 unused cells and 5139 unused wires.
+<suppressed ~1 debug messages>
+
+18.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module aes_top.
+
+18.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+18.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \aes_top..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~32 debug messages>
+
+18.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \aes_top.
+Performed a total of 0 changes.
+
+18.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\aes_top'.
+Removed a total of 0 cells.
+
+18.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+18.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \aes_top..
+
+18.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module aes_top.
+
+18.16. Finished OPT passes. (There is nothing left to do.)
+
+19. Executing TECHMAP pass (map to technology primitives).
+
+19.1. Executing Verilog-2005 frontend: /nix/store/9r0bh7sp051dpm8km8bqlb028anpd3v3-yosys/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/nix/store/9r0bh7sp051dpm8km8bqlb028anpd3v3-yosys/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+19.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $eq.
+Using template $paramod$d31bf4d7d72e59528d18fbd4f322e9d608532043\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $reduce_or.
+Running "alumacc" on wrapper $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=4:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=4:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$add:A_SIGNED=0:A_WIDTH=4:B_SIGNED=0:B_WIDTH=4:Y_WIDTH=4:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod$740b056ede97228d3eae64ea2fdc81f0a33e0fe7\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $or.
+No more expansions possible.
+<suppressed ~5502 debug messages>
+
+20. Executing OPT pass (performing simple optimizations).
+
+20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module aes_top.
+<suppressed ~19510 debug messages>
+
+20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\aes_top'.
+<suppressed ~41016 debug messages>
+Removed a total of 13672 cells.
+
+20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \aes_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \aes_top.
+Performed a total of 0 changes.
+
+20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\aes_top'.
+Removed a total of 0 cells.
+
+20.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+20.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \aes_top..
+Removed 4 unused cells and 3800 unused wires.
+<suppressed ~5 debug messages>
+
+20.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module aes_top.
+<suppressed ~101 debug messages>
+
+20.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+20.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \aes_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+20.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \aes_top.
+Performed a total of 0 changes.
+
+20.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\aes_top'.
+Removed a total of 0 cells.
+
+20.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+20.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \aes_top..
+Removed 0 unused cells and 40 unused wires.
+<suppressed ~1 debug messages>
+
+20.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module aes_top.
+
+20.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+20.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \aes_top..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+20.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \aes_top.
+Performed a total of 0 changes.
+
+20.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\aes_top'.
+Removed a total of 0 cells.
+
+20.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+20.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \aes_top..
+
+20.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module aes_top.
+
+20.23. Finished OPT passes. (There is nothing left to do.)
+
+21. Executing CHECK pass (checking for obvious problems).
+Checking module aes_top...
+Found and reported 0 problems.
+
+22. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfxtp_1 (noninv, pins=3, area=20.02) is a direct match for cell type $_DFF_P_.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+  cell sky130_fd_sc_hd__dfrtn_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_NN0_.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfrtp_1 (noninv, pins=4, area=25.02) is a direct match for cell type $_DFF_PN0_.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+  cell sky130_fd_sc_hd__dfbbn_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_NNN_.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbn_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtn_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  cell sky130_fd_sc_hd__dfbbp_1 (noninv, pins=6, area=32.53) is a direct match for cell type $_DFFSR_PNN_.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE|IQ&!DE' in pin attribute of cell 'sky130_fd_sc_hd__edfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfbbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfrtp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfsbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfstp_4' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sdfxtp_4' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxbp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_1' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_2' - skipping.
+Warning: Found unsupported expression 'D&DE&!SCE|IQ&!DE&!SCE|SCD&SCE' in pin attribute of cell 'sky130_fd_sc_hd__sedfxtp_4' - skipping.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_1 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    \sky130_fd_sc_hd__dfrtn_1 _DFF_NN0_ (.CLK_N( C), .D( D), .Q( Q), .RESET_B( R));
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_1 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    \sky130_fd_sc_hd__dfbbn_1 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    \sky130_fd_sc_hd__dfbbp_1 _DFFSR_PNN_ (.CLK( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+22.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\aes_top':
+  mapped 391 $_DFF_PN0_ cells to \sky130_fd_sc_hd__dfrtp_1 cells.
+
+23. Executing ABC pass (technology mapping using ABC).
+
+23.1. Extracting gate netlist of module `\aes_top' to `<abc-temp-dir>/input.blif'..
+Replacing 392 occurrences of constant undef bits with constant zero bits
+Extracted 10480 gates and 11131 wires to a netlist network with 648 inputs and 393 outputs.
+
+23.1.1. Executing ABC.
+Running ABC command: "/nix/store/6l3aj1gi4lja8z5s4lan2k2cfz9mqkrz-yosys-abc/bin/abc" -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lib -w /home/quan/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.05 sec
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__decap_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__diode_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__dlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_8".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__edfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_0".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvn_8".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__einvp_8".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_bleeder_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_12" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_3" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_6" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__lpflow_decapkapwr_8" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__lpflow_inputisolatch_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfbbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sdfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_1" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_2" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped cell "sky130_fd_sc_hd__sdlclkp_4" without logic function.
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__sedfxtp_4".
+ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/home/quan/.volare/volare/sky130/versions/0fe599b2afb6708d281543108caf8310912f54af/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib" has 334 cells (94 skipped: 63 seq; 13 tri-state; 18 no func; 0 dont_use).  Time =     0.08 sec
+ABC: Memory =   19.85 MB. Time =     0.08 sec
+ABC: Warning: Detected 9 multi-output gates (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+23.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a41o_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__nand4b_1 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and4_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__clkinv_1 cells:      182
+ABC RESULTS:   sky130_fd_sc_hd__xor3_1 cells:        8
+ABC RESULTS:   sky130_fd_sc_hd__nor4b_1 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__or3b_1 cells:       34
+ABC RESULTS:   sky130_fd_sc_hd__or4b_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__a21bo_1 cells:       53
+ABC RESULTS:   sky130_fd_sc_hd__or4_1 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__o2111a_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__o21ba_1 cells:       34
+ABC RESULTS:   sky130_fd_sc_hd__o21bai_1 cells:       41
+ABC RESULTS:   sky130_fd_sc_hd__a2111o_1 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__a32o_1 cells:       28
+ABC RESULTS:   sky130_fd_sc_hd__and3b_1 cells:       35
+ABC RESULTS:   sky130_fd_sc_hd__o41a_1 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__nand3b_1 cells:       39
+ABC RESULTS:   sky130_fd_sc_hd__o41ai_1 cells:       33
+ABC RESULTS:   sky130_fd_sc_hd__o211a_1 cells:       22
+ABC RESULTS:   sky130_fd_sc_hd__or3_1 cells:       48
+ABC RESULTS:   sky130_fd_sc_hd__nand4_1 cells:       47
+ABC RESULTS:   sky130_fd_sc_hd__o31a_1 cells:       49
+ABC RESULTS:   sky130_fd_sc_hd__a221o_1 cells:       45
+ABC RESULTS:   sky130_fd_sc_hd__a311o_1 cells:       44
+ABC RESULTS:   sky130_fd_sc_hd__o2111ai_1 cells:       17
+ABC RESULTS:   sky130_fd_sc_hd__o221a_1 cells:       25
+ABC RESULTS:   sky130_fd_sc_hd__o311a_1 cells:       36
+ABC RESULTS:   sky130_fd_sc_hd__a21boi_0 cells:       54
+ABC RESULTS:   sky130_fd_sc_hd__o22a_1 cells:       19
+ABC RESULTS:   sky130_fd_sc_hd__nor4_1 cells:       43
+ABC RESULTS:   sky130_fd_sc_hd__a221oi_1 cells:      177
+ABC RESULTS:   sky130_fd_sc_hd__a2bb2oi_1 cells:       36
+ABC RESULTS:   sky130_fd_sc_hd__a31o_1 cells:       38
+ABC RESULTS:   sky130_fd_sc_hd__a41oi_1 cells:       32
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_1 cells:      156
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_1 cells:      141
+ABC RESULTS:   sky130_fd_sc_hd__o32a_1 cells:       42
+ABC RESULTS:   sky130_fd_sc_hd__a32oi_1 cells:       84
+ABC RESULTS:   sky130_fd_sc_hd__o21a_1 cells:      104
+ABC RESULTS:   sky130_fd_sc_hd__o32ai_1 cells:       80
+ABC RESULTS:   sky130_fd_sc_hd__mux4_2 cells:       56
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_1 cells:      176
+ABC RESULTS:   sky130_fd_sc_hd__o22ai_1 cells:      199
+ABC RESULTS:   sky130_fd_sc_hd__nor3b_1 cells:       53
+ABC RESULTS:   sky130_fd_sc_hd__nand3_1 cells:      296
+ABC RESULTS:   sky130_fd_sc_hd__o2bb2ai_1 cells:       21
+ABC RESULTS:   sky130_fd_sc_hd__o221ai_1 cells:      169
+ABC RESULTS:   sky130_fd_sc_hd__a22oi_1 cells:      124
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_1 cells:      317
+ABC RESULTS:   sky130_fd_sc_hd__a2111oi_0 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__o211ai_1 cells:      212
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_inputiso1p_1 cells:       49
+ABC RESULTS:   sky130_fd_sc_hd__and3_1 cells:       50
+ABC RESULTS:   sky130_fd_sc_hd__nor3_1 cells:      248
+ABC RESULTS:   sky130_fd_sc_hd__a211o_1 cells:       49
+ABC RESULTS:   sky130_fd_sc_hd__xnor3_1 cells:       59
+ABC RESULTS:   sky130_fd_sc_hd__mux2i_1 cells:       72
+ABC RESULTS:   sky130_fd_sc_hd__a222oi_1 cells:       96
+ABC RESULTS:   sky130_fd_sc_hd__xor2_1 cells:      277
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_1 cells:      471
+ABC RESULTS:   sky130_fd_sc_hd__a311oi_1 cells:      158
+ABC RESULTS:   sky130_fd_sc_hd__o311ai_0 cells:       95
+ABC RESULTS:   sky130_fd_sc_hd__lpflow_isobufsrc_1 cells:      154
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:       18
+ABC RESULTS:   sky130_fd_sc_hd__a22o_1 cells:       30
+ABC RESULTS:   sky130_fd_sc_hd__nor2_1 cells:      723
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_1 cells:     1035
+ABC RESULTS:   sky130_fd_sc_hd__nand2_1 cells:      801
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_0 cells:     1309
+ABC RESULTS:   sky130_fd_sc_hd__a21o_1 cells:      108
+ABC RESULTS:   sky130_fd_sc_hd__and2_0 cells:       69
+ABC RESULTS:        internal signals:    10090
+ABC RESULTS:           input signals:      648
+ABC RESULTS:          output signals:      393
+Removing temp directory.
+Removed 0 unused cells and 2575 unused wires.
+
+24. Executing CHECK pass (checking for obvious problems).
+Checking module aes_top...
+Found and reported 0 problems.
+
+25. Printing statistics.
+
+=== aes_top ===
+
+   Number of wires:               9482
+   Number of wire bits:          11602
+   Number of public wires:         117
+   Number of public wire bits:    2237
+   Number of ports:                  8
+   Number of port bits:            389
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               9786
+     $scopeinfo                     28
+     sky130_fd_sc_hd__a2111o_1       3
+     sky130_fd_sc_hd__a2111oi_0     12
+     sky130_fd_sc_hd__a211o_1       49
+     sky130_fd_sc_hd__a211oi_1     141
+     sky130_fd_sc_hd__a21bo_1       53
+     sky130_fd_sc_hd__a21boi_0      54
+     sky130_fd_sc_hd__a21o_1       108
+     sky130_fd_sc_hd__a21oi_1     1035
+     sky130_fd_sc_hd__a221o_1       45
+     sky130_fd_sc_hd__a221oi_1     177
+     sky130_fd_sc_hd__a222oi_1      96
+     sky130_fd_sc_hd__a22o_1        30
+     sky130_fd_sc_hd__a22oi_1      124
+     sky130_fd_sc_hd__a2bb2oi_1     36
+     sky130_fd_sc_hd__a311o_1       44
+     sky130_fd_sc_hd__a311oi_1     158
+     sky130_fd_sc_hd__a31o_1        38
+     sky130_fd_sc_hd__a31oi_1      317
+     sky130_fd_sc_hd__a32o_1        28
+     sky130_fd_sc_hd__a32oi_1       84
+     sky130_fd_sc_hd__a41o_1         3
+     sky130_fd_sc_hd__a41oi_1       32
+     sky130_fd_sc_hd__and2_0        69
+     sky130_fd_sc_hd__and3_1        50
+     sky130_fd_sc_hd__and3b_1       35
+     sky130_fd_sc_hd__and4_1         3
+     sky130_fd_sc_hd__clkinv_1     182
+     sky130_fd_sc_hd__dfrtp_1      391
+     sky130_fd_sc_hd__lpflow_inputiso1p_1     49
+     sky130_fd_sc_hd__lpflow_isobufsrc_1    154
+     sky130_fd_sc_hd__mux2_1        18
+     sky130_fd_sc_hd__mux2i_1       72
+     sky130_fd_sc_hd__mux4_2        56
+     sky130_fd_sc_hd__nand2_1      801
+     sky130_fd_sc_hd__nand2b_1     156
+     sky130_fd_sc_hd__nand3_1      296
+     sky130_fd_sc_hd__nand3b_1      39
+     sky130_fd_sc_hd__nand4_1       47
+     sky130_fd_sc_hd__nand4b_1       1
+     sky130_fd_sc_hd__nor2_1       723
+     sky130_fd_sc_hd__nor3_1       248
+     sky130_fd_sc_hd__nor3b_1       53
+     sky130_fd_sc_hd__nor4_1        43
+     sky130_fd_sc_hd__nor4b_1        2
+     sky130_fd_sc_hd__o2111a_1       4
+     sky130_fd_sc_hd__o2111ai_1     17
+     sky130_fd_sc_hd__o211a_1       22
+     sky130_fd_sc_hd__o211ai_1     212
+     sky130_fd_sc_hd__o21a_1       104
+     sky130_fd_sc_hd__o21ai_0     1309
+     sky130_fd_sc_hd__o21ba_1       34
+     sky130_fd_sc_hd__o21bai_1      41
+     sky130_fd_sc_hd__o221a_1       25
+     sky130_fd_sc_hd__o221ai_1     169
+     sky130_fd_sc_hd__o22a_1        19
+     sky130_fd_sc_hd__o22ai_1      199
+     sky130_fd_sc_hd__o2bb2ai_1     21
+     sky130_fd_sc_hd__o311a_1       36
+     sky130_fd_sc_hd__o311ai_0      95
+     sky130_fd_sc_hd__o31a_1        49
+     sky130_fd_sc_hd__o31ai_1      176
+     sky130_fd_sc_hd__o32a_1        42
+     sky130_fd_sc_hd__o32ai_1       80
+     sky130_fd_sc_hd__o41a_1         4
+     sky130_fd_sc_hd__o41ai_1       33
+     sky130_fd_sc_hd__or3_1         48
+     sky130_fd_sc_hd__or3b_1        34
+     sky130_fd_sc_hd__or4_1         11
+     sky130_fd_sc_hd__or4b_1         4
+     sky130_fd_sc_hd__xnor2_1      471
+     sky130_fd_sc_hd__xnor3_1       59
+     sky130_fd_sc_hd__xor2_1       277
+     sky130_fd_sc_hd__xor3_1         8
+
+   Area for cell type $scopeinfo is unknown!
+
+   Chip area for module '\aes_top': 70720.326400
+     of which used for sequential elements: 9784.384000 (13.84%)
+
+26. Executing Verilog backend.
+Dumping module `\aes_top'.
+
+27. Executing JSON backend.
+
+Warnings: 26 unique messages, 234 total
+End of script. Logfile hash: 8bab7da1a8, CPU: user 3.10s system 0.06s, MEM: 123.97 MB peak
+Yosys 0.46 (git sha1 e97731b9dda91fa5fa53ed87df7c34163ba59a41, clang++ 17.0.6 -fPIC -O3)
+Time spent: 36% 1x abc (1 sec), 18% 16x opt_expr (0 sec), ...
