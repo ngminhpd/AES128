@@ -1,0 +1,77 @@
+[07/20 13:49:28      0s] 
+[07/20 13:49:28      0s] Cadence Innovus(TM) Implementation System.
+[07/20 13:49:28      0s] Copyright 2020 Cadence Design Systems, Inc. All rights reserved worldwide.
+[07/20 13:49:28      0s] 
+[07/20 13:49:28      0s] Version:	v20.10-p004_1, built Thu May 7 20:02:41 PDT 2020
+[07/20 13:49:28      0s] Options:	-log innovus/innovus_final_open.log -init innovus/load_final.tcl 
+[07/20 13:49:28      0s] Date:		Mon Jul 20 13:49:28 2026
+[07/20 13:49:28      0s] Host:		minh (x86_64 w/Linux 6.8.0-134-generic) (1core*8cpus*11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz 24576KB)
+[07/20 13:49:28      0s] OS:		Unsupported OS as /etc does not have release info
+[07/20 13:49:28      0s] 
+[07/20 13:49:28      0s] License:
+[07/20 13:49:28      0s] 		invs	Innovus Implementation System	20.1	checkout succeeded
+[07/20 13:49:28      0s] 		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
+[07/20 13:49:35     10s] **WARN: (IMPOPT-801):	Genus executable not found in PATH. Install Genus, add the path to the genus executable in the PATH variable and rerun Innovus.
+[07/20 13:49:36     11s] @(#)CDS: Innovus v20.10-p004_1 (64bit) 05/07/2020 20:02 (Linux 2.6.32-431.11.2.el6.x86_64)
+[07/20 13:49:36     11s] @(#)CDS: NanoRoute 20.10-p004_1 NR200413-0234/20_10-UB (database version 18.20.505) {superthreading v1.69}
+[07/20 13:49:36     11s] @(#)CDS: AAE 20.10-p005 (64bit) 05/07/2020 (Linux 2.6.32-431.11.2.el6.x86_64)
+[07/20 13:49:36     11s] @(#)CDS: CTE 20.10-p005_1 () Apr 14 2020 09:14:28 ( )
+[07/20 13:49:36     11s] @(#)CDS: SYNTECH 20.10-b004_1 () Mar 12 2020 22:18:21 ( )
+[07/20 13:49:36     11s] @(#)CDS: CPE v20.10-p006
+[07/20 13:49:36     11s] @(#)CDS: IQuantus/TQuantus 19.1.3-s155 (64bit) Sun Nov 3 18:26:52 PST 2019 (Linux 2.6.32-431.11.2.el6.x86_64)
+[07/20 13:49:36     11s] @(#)CDS: OA 22.60-p028 Tue Dec  3 14:08:48 2019
+[07/20 13:49:36     11s] @(#)CDS: SGN 19.10-d001 (24-May-2019) (64 bit executable, Qt5.9.0)
+[07/20 13:49:36     11s] @(#)CDS: RCDB 11.15.0
+[07/20 13:49:36     11s] @(#)CDS: STYLUS 20.10-p002_1 (03/12/2020 10:11 PDT)
+[07/20 13:49:36     11s] Create and set the environment variable TMPDIR to /tmp/innovus_temp_6400_minh_minh_bYHe3o.
+
+[07/20 13:49:36     11s] Change the soft stacksize limit to 0.2%RAM (15 mbytes). Set global soft_stack_size_limit to change the value.
+[07/20 13:49:36     11s] 
+[07/20 13:49:36     11s] **INFO:  MMMC transition support version v31-84 
+[07/20 13:49:36     11s] 
+[07/20 13:49:36     11s] <CMD> set_global _enable_mmmc_by_default_flow      $CTE::mmmc_default
+[07/20 13:49:36     11s] <CMD> suppressMessage ENCEXT-2799
+[07/20 13:49:36     11s] Sourcing file "innovus/load_final.tcl" ...
+[07/20 13:49:36     11s] <CMD> restoreDesign /home/minh/Desktop/AES128/innovus/db/aes_top_final.enc aes_top
+[07/20 13:49:36     11s] #% Begin load design ... (date=07/20 13:49:36, mem=632.6M)
+[07/20 13:49:36     11s] **ERROR: (IMPSYT-7338):	The specified design session directory '/home/minh/Desktop/AES128/innovus/db/aes_top_final.enc' could not be located as specified. Check your file system, correct the location, and try restoring the design again.
+[07/20 13:49:36     11s] 
+[07/20 13:49:36     11s] 
+[07/20 13:49:36     11s] ERROR: 
+[07/20 13:49:36     11s] 
+[07/20 13:49:36     11s] 
+[07/20 13:49:36     11s]     while executing
+[07/20 13:49:36     11s] "error $catchMsg"
+[07/20 13:49:36     11s]     (procedure "restoreDesign" line 31)
+[07/20 13:49:36     11s] 
+[07/20 13:49:36     11s] **ERROR: (IMPSYT-6692):	Invalid return code while executing 'innovus/load_final.tcl' was returned and script processing was stopped. Review the following error in 'innovus/load_final.tcl' then restart.
+[07/20 13:49:36     11s] Error info: innovus/load_final.tcl: 
+[07/20 13:49:36     11s]     while executing
+[07/20 13:49:36     11s] "error $catchMsg"
+[07/20 13:49:36     11s]     (procedure "restoreDesign" line 31)
+[07/20 13:49:36     11s]     invoked from within
+[07/20 13:49:36     11s] "restoreDesign \
+[07/20 13:49:36     11s] /home/minh/Desktop/AES128/innovus/db/aes_top_final.enc \
+[07/20 13:49:36     11s] aes_top"
+[07/20 13:49:36     11s]     (file "innovus/load_final.tcl" line 5)
+[07/20 13:49:36     11s]     invoked from within
+[07/20 13:49:36     11s] "::se_source_orig innovus/load_final.tcl"
+[07/20 13:49:36     11s]     ("uplevel" body line 1)
+[07/20 13:49:36     11s]     invoked from within
+[07/20 13:49:36     11s] "uplevel [concat ::se_source_orig $args]"
+[07/20 13:49:36     11s]     (procedure "source" line 176)
+[07/20 13:49:36     11s]     invoked from within
+[07/20 13:49:36     11s] "source innovus/load_final.tcl"
+[07/20 13:49:36     11s]     ("uplevel" body line 1)
+[07/20 13:49:36     11s]     invoked from within
+[07/20 13:49:36     11s] "uplevel #0 source innovus/load_final.tcl"
+[07/20 13:49:36     11s]     ("eval" body line 1)
+[07/20 13:49:36     11s]     invoked from within
+[07/20 13:49:36     11s] "eval {uplevel #0 source innovus/load_final.tcl}"
+[07/20 13:49:36     11s]     (in namespace inscope "::" script line 1)
+[07/20 13:49:36     11s]     invoked from within
+[07/20 13:49:36     11s] "namespace inscope :: eval "uplevel #0 source $fileName"".
+[07/20 13:49:36     11s] <CMD> win
+[07/20 13:50:01     13s] <CMD> report_timing -view VIEW_SETUP -max_paths 10
+[07/20 13:50:01     13s] **ERROR: (TCLCMD-119):	No module selected
+

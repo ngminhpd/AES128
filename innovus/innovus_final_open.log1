@@ -1,0 +1,13 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2020 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v20.10-p004_1, built Thu May 7 20:02:41 PDT 2020
+Options:	-log innovus/innovus_final_open.log -init innovus/load_final.tcl 
+Date:		Mon Jul 20 18:23:03 2026
+Host:		minh (x86_64 w/Linux 6.8.0-134-generic) (1core*8cpus*11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz 24576KB)
+OS:		Unsupported OS as /etc does not have release info
+
+License:
+		Fail to find any innovus license...
+		Check your Innovus license status.

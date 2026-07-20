@@ -18,8 +18,7 @@ set netlist_file \
     [file join $project_root synthesis netlist aes_top_gpdk045.v]
 
 set sdc_file \
-    [file join $project_root constraints aes_top.sdc]
-
+    [file join $project_root sta aes_top.sdc]
 if {![file exists $liberty_file]} {
     error "Liberty file not found: $liberty_file"
 }

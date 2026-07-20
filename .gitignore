@@ -120,3 +120,24 @@ synthesis/reports/*.rpt
 /dbGet
 /File
 /Đã
+
+# Innovus temporary files
+innovus.log*
+innovus.logv*
+innovus.cmd*
+innovus/db/
+innovus/.timing_file*
+
+# Generated reports
+audit_raw/
+*.rpt.old
+
+# Simulation generated files
+sim/*.vvp
+sim/*.vcd
+sim/*.log
+
+# Temporary audit
+repo_tree.txt
+git_files.txt
+tracked_files.txt

@@ -1,0 +1,167 @@
+========== start_innovus_final.sh ==========
+#!/bin/bash
+
+# ==============================
+# AES128 Innovus Final Launcher
+# ==============================
+
+export CDS_LIC_FILE=20030@localhost
+export LM_LICENSE_FILE=20030@localhost
+
+export CDS_ROOT=$HOME/cadence/installs/INNOVUS201
+
+export PATH=$CDS_ROOT/bin:$CDS_ROOT/tools.lnx86/bin:$PATH
+
+cd ~/Desktop/AES128
+
+echo "======================================"
+echo " AES128 INNOVUS FINAL"
+echo " License: $CDS_LIC_FILE"
+echo " Database:"
+echo " innovus/db/aes_top_final.enc"
+echo "======================================"
+
+innovus \
+-log innovus/innovus_final_open.log \
+-init innovus/load_final.tcl
+
+========== start_innovus.sh ==========
+#!/bin/bash
+
+cd ~/Desktop/AES128
+
+innovus \
+-log innovus/innovus_open.log \
+-init innovus/load_final.tcl
+
+========== innovus_final_open.cmd ==========
+#######################################################
+#                                                     
+#  Innovus Command Logging File                     
+#  Created on Mon Jul 20 13:49:36 2026                
+#                                                     
+#######################################################
+
+#@(#)CDS: Innovus v20.10-p004_1 (64bit) 05/07/2020 20:02 (Linux 2.6.32-431.11.2.el6.x86_64)
+#@(#)CDS: NanoRoute 20.10-p004_1 NR200413-0234/20_10-UB (database version 18.20.505) {superthreading v1.69}
+#@(#)CDS: AAE 20.10-p005 (64bit) 05/07/2020 (Linux 2.6.32-431.11.2.el6.x86_64)
+#@(#)CDS: CTE 20.10-p005_1 () Apr 14 2020 09:14:28 ( )
+#@(#)CDS: SYNTECH 20.10-b004_1 () Mar 12 2020 22:18:21 ( )
+#@(#)CDS: CPE v20.10-p006
+#@(#)CDS: IQuantus/TQuantus 19.1.3-s155 (64bit) Sun Nov 3 18:26:52 PST 2019 (Linux 2.6.32-431.11.2.el6.x86_64)
+
+set_global _enable_mmmc_by_default_flow      $CTE::mmmc_default
+suppressMessage ENCEXT-2799
+restoreDesign /home/minh/Desktop/AES128/innovus/db/aes_top_final.enc aes_top
+win
+report_timing -view VIEW_SETUP -max_paths 10
+
+========== load_final.tcl ==========
+puts "======================================"
+puts " Loading AES128 FINAL DATABASE"
+puts "======================================"
+
+restoreDesign \
+/home/minh/Desktop/AES128/innovus/db/aes_top_final.enc \
+aes_top
+
+puts "======================================"
+puts " AES128 FINAL DATABASE LOADED"
+puts "======================================"
+
+report_analysis_views
+report_clocks
+
+========== init_design.tcl ==========
+set init_verilog \
+/home/minh/Desktop/AES128/synthesis/netlist/aes_top_gpdk045.v
+
+set init_top_cell aes_top
+
+set init_lef_file \
+/home/minh/cadence/installs/INNOVUS201/share/FoundationFlows/EXAMPLES/INNOVUS/DESIGN/GPDK/LIBS/GPDK045/gsclib045.lef
+
+set init_mmmc_file \
+/home/minh/Desktop/AES128/innovus/mmmc.tcl
+
+set init_pwr_net VDD
+set init_gnd_net VSS
+
+
+init_design
+
+========== mmmc.tcl ==========
+create_library_set -name LIB_SETUP \
+    -timing [list \
+    /home/minh/cadence/installs/INNOVUS201/share/FoundationFlows/EXAMPLES/INNOVUS/DESIGN/GPDK/LIBS/GPDK045/timing/slow.lib \
+    ]
+
+create_library_set -name LIB_HOLD \
+    -timing [list \
+    /home/minh/cadence/installs/INNOVUS201/share/FoundationFlows/EXAMPLES/INNOVUS/DESIGN/GPDK/LIBS/GPDK045/timing/fast.lib \
+    ]
+
+
+create_rc_corner -name RC_TYPICAL \
+    -preRoute_res 1 \
+    -postRoute_res 1 \
+    -preRoute_cap 1 \
+    -postRoute_cap 1 \
+    -postRoute_xcap 1 \
+    -preRoute_clkres 0 \
+    -preRoute_clkcap 0 \
+    -T 25
+
+
+create_delay_corner -name DELAY_SETUP \
+    -library_set LIB_SETUP \
+    -rc_corner RC_TYPICAL
+
+
+create_delay_corner -name DELAY_HOLD \
+    -library_set LIB_HOLD \
+    -rc_corner RC_TYPICAL
+
+
+create_constraint_mode -name CONSTRAINT_FUNC \
+    -sdc_files [list \
+    /home/minh/Desktop/AES128/innovus/inputs/aes_top.sdc \
+    ]
+
+
+create_analysis_view \
+    -name VIEW_SETUP \
+    -constraint_mode CONSTRAINT_FUNC \
+    -delay_corner DELAY_SETUP
+
+
+create_analysis_view \
+    -name VIEW_HOLD \
+    -constraint_mode CONSTRAINT_FUNC \
+    -delay_corner DELAY_HOLD
+
+
+set_analysis_view \
+    -setup [list VIEW_SETUP] \
+    -hold  [list VIEW_HOLD]
+
+========== final log command lines ==========
+6:Options:	-log innovus/innovus_final_open.log -init innovus/load_final.tcl 
+19:<CMD> set_global _enable_mmmc_by_default_flow      $CTE::mmmc_default
+20:<CMD> suppressMessage ENCEXT-2799
+21:Sourcing file "innovus/load_final.tcl" ...
+22:<CMD> restoreDesign /home/minh/Desktop/AES128/innovus/db/aes_top_final.enc aes_top
+24:**ERROR: (IMPSYT-7338):	The specified design session directory '/home/minh/Desktop/AES128/innovus/db/aes_top_final.enc' could not be located as specified. Check your file system, correct the location, and try restoring the design again.
+32:    (procedure "restoreDesign" line 31)
+34:**ERROR: (IMPSYT-6692):	Invalid return code while executing 'innovus/load_final.tcl' was returned and script processing was stopped. Review the following error in 'innovus/load_final.tcl' then restart.
+35:Error info: innovus/load_final.tcl: 
+38:    (procedure "restoreDesign" line 31)
+40:"restoreDesign \
+41:/home/minh/Desktop/AES128/innovus/db/aes_top_final.enc \
+43:    (file "innovus/load_final.tcl" line 5)
+45:"::se_source_orig innovus/load_final.tcl"
+51:"source innovus/load_final.tcl"
+54:"uplevel #0 source innovus/load_final.tcl"
+57:"eval {uplevel #0 source innovus/load_final.tcl}"
+61:<CMD> win
+62:<CMD> report_timing -view VIEW_SETUP -max_paths 10

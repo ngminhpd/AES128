@@ -1,0 +1,67 @@
+
+27. Printing statistics.
+
+=== aes_top ===
+
+   Number of wires:              16176
+   Number of wire bits:          18104
+   Number of public wires:          53
+   Number of public wire bits:    1600
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              16898
+     AND2X1                       1274
+     AND3X1                       1420
+     AND4X1                       1068
+     AO21X1                        613
+     AO22X1                        115
+     AOI211X1                      432
+     AOI21X1                       533
+     AOI221X1                        7
+     AOI222X1                       17
+     AOI22X1                       575
+     AOI2BB1X1                     194
+     AOI2BB2X1                     378
+     AOI31X1                       161
+     AOI32X1                       612
+     AOI33X1                       108
+     CLKINVX1                      489
+     CLKMX2X12                      85
+     CLKXOR2X1                     638
+     DFFRHQX8                      392
+     DFFSHQX1                        1
+     MX3X1                          72
+     MXI2X1                          5
+     NAND2BX1                     1106
+     NAND2X1                       358
+     NAND3BX1                      940
+     NAND3X1                        58
+     NAND4BBX1                     428
+     NAND4BX1                      168
+     NAND4X1                        46
+     NOR2BX1                       352
+     NOR2X1                        276
+     NOR3BX1                       376
+     NOR3X1                         45
+     NOR4BBX1                      444
+     NOR4BX1                       181
+     NOR4X1                         65
+     OA21X1                         47
+     OA22X1                        356
+     OAI211X1                      282
+     OAI21X1                       256
+     OAI221X1                        2
+     OAI222X1                       25
+     OAI22X1                       121
+     OAI2BB1X1                     183
+     OAI2BB2X1                     210
+     OAI31X1                       205
+     OAI32X1                       316
+     OAI33X1                        45
+     OR2X1                         331
+     OR3X1                         162
+     OR4X1                          48
+     XNOR2X1                         6
+     XNOR3X1                       271
+

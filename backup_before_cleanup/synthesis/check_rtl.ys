@@ -1,0 +1,18 @@
+read_verilog -sv \
+    rtl/sbox.v \
+    rtl/addroundkey.v \
+    rtl/subbytes.v \
+    rtl/shiftrows.v \
+    rtl/mixcolumns.v \
+    rtl/key_expansion.v \
+    rtl/round.v \
+    rtl/controller.v \
+    rtl/aes_top.v
+
+hierarchy -check -top aes_top
+
+proc
+opt
+check
+
+stat
