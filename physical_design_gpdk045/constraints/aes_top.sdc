@@ -6,12 +6,12 @@
 # ============================================================
 
 # 20 ns = 50 MHz
-set CLK_PERIOD 20.000
+set CLK_PERIOD 5.900
 
 create_clock \
     -name clk \
     -period $CLK_PERIOD \
-    -waveform {0.000 10.000} \
+    -waveform {0.000 2.950} \
     [get_ports clk]
 
 # Clock margin used before CTS
