@@ -1,0 +1,343 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2020 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v20.10-p004_1, built Thu May 7 20:02:41 PDT 2020
+Options:	-nowin -log /home/minh/Desktop/AES128/flow_rebuild/sta/logs/pre_sta_innovus.log -init /home/minh/Desktop/AES128/flow_rebuild/sta/scripts/run_pre_sta.tcl 
+Date:		Tue Jul 21 19:27:47 2026
+Host:		minh (x86_64 w/Linux 6.8.0-134-generic) (1core*8cpus*11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz 24576KB)
+OS:		Unsupported OS as /etc does not have release info
+
+License:
+		invs	Innovus Implementation System	20.1	checkout succeeded
+		8 CPU jobs allowed with the current license(s). Use setMultiCpuUsage to set your required CPU count.
+**WARN: (IMPOPT-801):	Genus executable not found in PATH. Install Genus, add the path to the genus executable in the PATH variable and rerun Innovus.
+Change the soft stacksize limit to 0.2%RAM (15 mbytes). Set global soft_stack_size_limit to change the value.
+
+**INFO:  MMMC transition support version v31-84 
+
+<CMD> set_global _enable_mmmc_by_default_flow      $CTE::mmmc_default
+<CMD> suppressMessage ENCEXT-2799
+Sourcing file "/home/minh/Desktop/AES128/flow_rebuild/sta/scripts/run_pre_sta.tcl" ...
+<CMD> set init_verilog /home/minh/Desktop/AES128/flow_rebuild/synthesis/netlist/aes_top_netlist.v
+<CMD> set init_top_cell aes_top
+<CMD> set init_lef_file /home/minh/cadence/installs/INNOVUS201/share/FoundationFlows/EXAMPLES/INNOVUS/DESIGN/GPDK/LIBS/GPDK045/gsclib045.lef
+<CMD> set init_mmmc_file /home/minh/Desktop/AES128/flow_rebuild/sta/inputs/pre_sta_mmmc.tcl
+<CMD> set init_pwr_net VDD
+<CMD> set init_gnd_net VSS
+<CMD> init_design
+#% Begin Load MMMC data ... (date=07/21 19:27:54, mem=591.9M)
+#% End Load MMMC data ... (date=07/21 19:27:54, total cpu=0:00:00.0, real=0:00:00.0, peak res=592.3M, current mem=592.3M)
+RC_PRE_LAYOUT
+
+Loading LEF file /home/minh/cadence/installs/INNOVUS201/share/FoundationFlows/EXAMPLES/INNOVUS/DESIGN/GPDK/LIBS/GPDK045/gsclib045.lef ...
+Set DBUPerIGU to M2 pitch 400.
+
+viaInitial starts at Tue Jul 21 19:27:54 2026
+viaInitial ends at Tue Jul 21 19:27:54 2026
+
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+Loading view definition file from /home/minh/Desktop/AES128/flow_rebuild/sta/inputs/pre_sta_mmmc.tcl
+Reading LIB_TYPICAL timing library '/home/minh/cadence/installs/INNOVUS201/share/FoundationFlows/EXAMPLES/INNOVUS/DESIGN/GPDK/LIBS/GPDK045/timing/typical.lib' ...
+Read 477 cells in library 'typical' 
+*** End library_loading (cpu=0.01min, real=0.02min, mem=29.0M, fe_cpu=0.19min, fe_real=0.13min, fe_mem=655.2M) ***
+#% Begin Load netlist data ... (date=07/21 19:27:55, mem=610.8M)
+*** Begin netlist parsing (mem=655.2M) ***
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'OAI211XL' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'OAI211XL' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'CLKAND2X4' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'CLKAND2X4' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'SEDFFHQX1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'SEDFFHQX1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'EDFFTRX2' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'EDFFTRX2' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'NOR3X4' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'NOR3X4' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'DFFHQX4' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'DFFHQX4' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'CLKMX2X8' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'CLKMX2X8' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'XOR3X1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'XOR3X1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'OAI222XL' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'OAI222XL' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'OA22XL' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'OA22XL' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (EMS-27):	Message (IMPVL-159) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+Created 477 new cells from 1 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilog netlist '/home/minh/Desktop/AES128/flow_rebuild/synthesis/netlist/aes_top_netlist.v'
+
+*** Memory Usage v#1 (Current mem = 655.195M, initial mem = 273.902M) ***
+*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=655.2M) ***
+#% End Load netlist data ... (date=07/21 19:27:55, total cpu=0:00:00.0, real=0:00:00.0, peak res=621.8M, current mem=621.8M)
+Set top cell to aes_top.
+Hooked 477 DB cells to tlib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell aes_top ...
+**WARN: (IMPECO-560):	The netlist is not unique, because the module 'addroundkey' is instantiated multiple times. Make the netlist unique by running 'set init_design_uniquify 1' before loading the design to avoid the problem.
+Type 'man IMPECO-560' for more detail.
+**WARN: (IMPECO-560):	The netlist is not unique, because the module 'sbox' is instantiated multiple times. Make the netlist unique by running 'set init_design_uniquify 1' before loading the design to avoid the problem.
+Type 'man IMPECO-560' for more detail.
+*** Netlist is NOT unique.
+** info: there are 496 modules.
+** info: there are 14383 stdCell insts.
+
+*** Memory Usage v#1 (Current mem = 702.109M, initial mem = 273.902M) ***
+Horizontal Layer M1 offset = 190 (derived)
+Vertical Layer M2 offset = 200 (derived)
+Generated pitch 0.2 in Metal9 is different from 0.33 defined in technology file in unpreferred direction.
+Generated pitch 0.38 in Metal9 is different from 0.33 defined in technology file in preferred direction.
+Generated pitch 0.285 in Metal8 is different from 0.2 defined in technology file in unpreferred direction.
+Generated pitch 0.285 in Metal7 is different from 0.2 defined in technology file in preferred direction.
+Generated pitch 0.19 in Metal6 is different from 0.2 defined in technology file in unpreferred direction.
+Generated pitch 0.19 in Metal5 is different from 0.2 defined in technology file in preferred direction.
+Generated pitch 0.19 in Metal4 is different from 0.2 defined in technology file in unpreferred direction.
+Generated pitch 0.19 in Metal3 is different from 0.2 defined in technology file in preferred direction.
+Generated pitch 0.19 in Metal2 is different from 0.2 defined in technology file in unpreferred direction.
+Generated pitch 0.2 in Metal1 is different from 0.19 defined in technology file in unpreferred direction.
+Set Default Net Delay as 1000 ps.
+Set Default Net Load as 0.5 pF. 
+Set Default Input Pin Transition as 0.1 ps.
+Extraction setup Started 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+**WARN: (IMPEXT-2773):	The via resistance between layers M0 and M1 could not be determined from the LEF technology file because the via resistance specification is missing. A default of 4 Ohms will be used as via resistance between these layers.
+Type 'man IMPEXT-2773' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M1 and M2 is not defined in the capacitance table file. The via resistance of 6.7 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M2 and M3 is not defined in the capacitance table file. The via resistance of 6.7 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M3 and M4 is not defined in the capacitance table file. The via resistance of 6.7 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M4 and M5 is not defined in the capacitance table file. The via resistance of 6.7 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M5 and M6 is not defined in the capacitance table file. The via resistance of 1.675 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M6 and M7 is not defined in the capacitance table file. The via resistance of 1.675 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M7 and M8 is not defined in the capacitance table file. The via resistance of 1.675 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2776):	The via resistance between layers M8 and M9 is not defined in the capacitance table file. The via resistance of 1.675 Ohms defined in the LEF technology file will be used as via resistance between these layers.
+Type 'man IMPEXT-2776' for more detail.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M1 is not defined in the cap table. Therefore, the LEF value 0.18 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M2 is not defined in the cap table. Therefore, the LEF value 0.17 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M3 is not defined in the cap table. Therefore, the LEF value 0.17 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M4 is not defined in the cap table. Therefore, the LEF value 0.17 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M5 is not defined in the cap table. Therefore, the LEF value 0.17 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M6 is not defined in the cap table. Therefore, the LEF value 0.17 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M7 is not defined in the cap table. Therefore, the LEF value 0.17 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M8 is not defined in the cap table. Therefore, the LEF value 0.17 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+**WARN: (IMPEXT-2766):	The sheet resistance for layer M9 is not defined in the cap table. Therefore, the LEF value 0.02 will be used instead. To avoid this message, update the relevant cap table to include the sheet resistance for the specified layer and read it back in.
+Summary of Active RC-Corners : 
+ 
+ Analysis View: VIEW_PRE_STA
+    RC-Corner Name        : RC_PRE_LAYOUT
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from Cap Table]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from Cap Table]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+Updating RC grid for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+*Info: initialize multi-corner CTS.
+Reading timing constraints file '/home/minh/Desktop/AES128/flow_rebuild/sta/inputs/aes_top_pre_sta.sdc' ...
+Current (total cpu=0:00:12.1, real=0:00:08.0, peak res=827.2M, current mem=827.2M)
+INFO (CTE): Constraints read successfully.
+Ending "Constraint file reading stats" (total cpu=0:00:00.0, real=0:00:00.0, peak res=869.4M, current mem=869.4M)
+Current (total cpu=0:00:12.2, real=0:00:08.0, peak res=869.4M, current mem=869.4M)
+Total number of combinational cells: 317
+Total number of sequential cells: 150
+Total number of tristate cells: 10
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+List of usable buffers: BUFX2 BUFX12 BUFX16 BUFX20 CLKBUFX2 BUFX3 BUFX4 CLKBUFX12 CLKBUFX16 CLKBUFX20 CLKBUFX4 CLKBUFX6 CLKBUFX8 BUFX8 CLKBUFX3 BUFX6
+Total number of usable buffers: 16
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: CLKINVX1 CLKINVX2 CLKINVX12 CLKINVX16 CLKINVX20 INVX1 CLKINVX3 CLKINVX4 CLKINVX6 INVX12 INVX2 INVX3 CLKINVX8 INVX20 INVX4 INVX6 INVX16 INVXL INVX8
+Total number of usable inverters: 19
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY1X4 DLY2X4 DLY3X4 DLY1X1 DLY4X1 DLY2X1 DLY3X1 DLY4X4
+Total number of identified usable delay cells: 8
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPEXT-2766          9  The sheet resistance for layer %s is not...
+WARNING   IMPEXT-2773          1  The via resistance between layers %s and...
+WARNING   IMPEXT-2776          8  The via resistance between layers %s and...
+WARNING   IMPVL-159          954  Pin '%s' of cell '%s' is defined in LEF ...
+WARNING   IMPECO-560           2  The netlist is not unique, because the m...
+*** Message Summary: 974 warning(s), 0 error(s)
+
+<CMD> redirect -file /home/minh/Desktop/AES128/flow_rebuild/sta/reports/pre_sta_check_design.rpt {
+    checkDesign -all
+}
+<CMD> redirect -file /home/minh/Desktop/AES128/flow_rebuild/sta/reports/pre_sta_check_timing.rpt {
+    check_timing
+}
+<CMD> redirect -file /home/minh/Desktop/AES128/flow_rebuild/sta/reports/pre_sta_clocks.rpt {
+    report_clocks
+}
+<CMD> redirect -file /home/minh/Desktop/AES128/flow_rebuild/sta/reports/pre_sta_analysis_views.rpt {
+    report_analysis_views
+}
+<CMD> setAnalysisMode -analysisType onChipVariation -checkType setup
+<CMD> set_interactive_constraint_modes CONSTRAINT_PRE_STA
+<CMD> redirect -file /home/minh/Desktop/AES128/flow_rebuild/sta/reports/pre_sta_setup.rpt {
+    report_timing  -late  -max_paths 20  -nworst 1  -path_type full_clock
+}
+<CMD> redirect -file /home/minh/Desktop/AES128/flow_rebuild/sta/reports/pre_sta_setup_summary.rpt {
+    report_timing  -late  -max_paths 1  -nworst 1  -path_type summary
+}
+<CMD> redirect -file /home/minh/Desktop/AES128/flow_rebuild/sta/reports/pre_sta_hold.rpt {
+    report_timing  -early  -max_paths 20  -nworst 1  -path_type full_clock
+}
+<CMD> redirect -file /home/minh/Desktop/AES128/flow_rebuild/sta/reports/pre_sta_hold_summary.rpt {
+    report_timing  -early  -max_paths 1  -nworst 1  -path_type summary
+}
+<CMD> redirect -file /home/minh/Desktop/AES128/flow_rebuild/sta/reports/pre_sta_setup_violations.rpt {
+    report_timing  -late  -max_paths 100  -nworst 1  -path_type full_clock
+}
+<CMD> redirect -file /home/minh/Desktop/AES128/flow_rebuild/sta/reports/pre_sta_hold_violations.rpt {
+    report_timing  -early  -max_paths 100  -nworst 1  -path_type full_clock
+}
+<CMD> redirect -file /home/minh/Desktop/AES128/flow_rebuild/sta/reports/pre_sta_coverage.rpt {
+    report_analysis_coverage
+}
+<CMD> redirect -file /home/minh/Desktop/AES128/flow_rebuild/sta/reports/pre_sta_constraint_summary.rpt {
+    report_constraint -all_violators
+}
+<CMD> timeDesign -prePlace -outDir /home/minh/Desktop/AES128/flow_rebuild/sta/reports/timeDesign -prefix aes_top_pre_sta
+Info: The option -ignoreNetLoad is different with the value of internal variable, sync the option -ignoreNetLoad to true based on the value of internal variable.
+Setting timing_disable_library_data_to_data_checks to 'true'.
+Setting timing_disable_user_data_to_data_checks to 'true'.
+Set Using Default Delay Limit as 101.
+**WARN: (IMPDC-1629):	The default delay limit was set to 101. This is less than the default of 1000 and may result in inaccurate delay calculation for nets with a fanout higher than the setting.  If needed, the default delay limit may be adjusted by running the command 'set delaycal_use_default_delay_limit'.
+Setting High Fanout Nets ( > 100 ) as ideal temporarily for -prePlace option
+Set Default Net Delay as 0 ps.
+Set Default Net Load as 0 pF. 
+Starting delay calculation for Setup views
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: aes_top
+# Design Mode: 90nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=1033.41)
+Total number of fetched objects 14642
+End delay calculation. (MEM=1049.3 CPU=0:00:00.9 REAL=0:00:00.0)
+End delay calculation (fullDC). (MEM=1049.3 CPU=0:00:01.1 REAL=0:00:01.0)
+*** Done Building Timing Graph (cpu=0:00:01.3 real=0:00:02.0 totSessionCpu=0:00:23.5 mem=1049.3M)
+
+------------------------------------------------------------
+          timeDesign Summary                             
+------------------------------------------------------------
+
+Setup views included:
+ VIEW_PRE_STA 
+
++--------------------+---------+---------+---------+
+|     Setup mode     |   all   | reg2reg | default |
++--------------------+---------+---------+---------+
+|           WNS (ns):|  7.189  |  7.839  |  7.189  |
+|           TNS (ns):|  0.000  |  0.000  |  0.000  |
+|    Violating Paths:|    0    |    0    |    0    |
+|          All Paths:|   523   |   393   |   520   |
++--------------------+---------+---------+---------+
+
+Density: 70.010%
+------------------------------------------------------------
+Set Using Default Delay Limit as 1000.
+Resetting back High Fanout Nets as non-ideal
+Set Default Net Delay as 1000 ps.
+Set Default Net Load as 0.5 pF. 
+Reported timing to dir /home/minh/Desktop/AES128/flow_rebuild/sta/reports/timeDesign
+Total CPU time: 1.82 sec
+Total Real time: 2.0 sec
+Total Memory Usage: 972.691406 Mbytes
+<CMD> saveDesign /home/minh/Desktop/AES128/flow_rebuild/sta/results/aes_top_pre_sta.enc
+#% Begin save design ... (date=07/21 19:28:07, mem=915.6M)
+% Begin Save ccopt configuration ... (date=07/21 19:28:07, mem=918.7M)
+% End Save ccopt configuration ... (date=07/21 19:28:07, total cpu=0:00:00.0, real=0:00:00.0, peak res=920.4M, current mem=920.4M)
+% Begin Save netlist data ... (date=07/21 19:28:07, mem=920.4M)
+Writing Binary DB to /home/minh/Desktop/AES128/flow_rebuild/sta/results/aes_top_pre_sta.enc.dat.tmp/aes_top.v.bin in single-threaded mode...
+% End Save netlist data ... (date=07/21 19:28:07, total cpu=0:00:00.0, real=0:00:00.0, peak res=920.6M, current mem=920.6M)
+Saving symbol-table file ...
+Saving congestion map file /home/minh/Desktop/AES128/flow_rebuild/sta/results/aes_top_pre_sta.enc.dat.tmp/aes_top.route.congmap.gz ...
+% Begin Save AAE data ... (date=07/21 19:28:26, mem=921.3M)
+Saving AAE Data ...
+% End Save AAE data ... (date=07/21 19:28:26, total cpu=0:00:00.0, real=0:00:00.0, peak res=921.4M, current mem=921.4M)
+Saving preference file /home/minh/Desktop/AES128/flow_rebuild/sta/results/aes_top_pre_sta.enc.dat.tmp/gui.pref.tcl ...
+Saving mode setting ...
+Saving global file ...
+% Begin Save floorplan data ... (date=07/21 19:28:36, mem=922.9M)
+Saving floorplan file ...
+% End Save floorplan data ... (date=07/21 19:28:45, total cpu=0:00:00.0, real=0:00:09.0, peak res=924.5M, current mem=924.5M)
+Saving Drc markers ...
+... 2 markers are saved ...
+... 0 geometry drc markers are saved ...
+... 0 antenna drc markers are saved ...
+% Begin Save placement data ... (date=07/21 19:28:55, mem=924.6M)
+** Saving stdCellPlacement_binary (version# 2) ...
+Save Adaptive View Pruning View Names to Binary file
+% End Save placement data ... (date=07/21 19:28:55, total cpu=0:00:00.0, real=0:00:00.0, peak res=924.9M, current mem=924.9M)
+% Begin Save routing data ... (date=07/21 19:28:55, mem=924.9M)
+Saving route file ...
+*** Completed saveRoute (cpu=0:00:00.0 real=0:00:11.0 mem=973.2M) ***
+% End Save routing data ... (date=07/21 19:29:06, total cpu=0:00:00.0, real=0:00:11.0, peak res=925.4M, current mem=925.4M)
+Saving property file /home/minh/Desktop/AES128/flow_rebuild/sta/results/aes_top_pre_sta.enc.dat.tmp/aes_top.prop
+*** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=976.2M) ***
+% Begin Save power constraints data ... (date=07/21 19:29:06, mem=926.5M)
+% End Save power constraints data ... (date=07/21 19:29:06, total cpu=0:00:00.0, real=0:00:00.0, peak res=926.8M, current mem=926.8M)
+RC_PRE_LAYOUT
+Generated self-contained design aes_top_pre_sta.enc.dat.tmp
+#% End save design ... (date=07/21 19:29:08, total cpu=0:00:02.7, real=0:01:01, peak res=928.1M, current mem=928.1M)
+*** Message Summary: 0 warning(s), 0 error(s)
+
+
+*** Memory Usage v#1 (Current mem = 1002.441M, initial mem = 273.902M) ***
+*** Message Summary: 980 warning(s), 0 error(s)
+
+--- Ending "Innovus" (totcpu=0:00:26.4, real=0:01:21, mem=1002.4M) ---

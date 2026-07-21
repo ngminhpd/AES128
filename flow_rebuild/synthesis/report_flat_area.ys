@@ -1,0 +1,17 @@
+read_liberty -lib \
+    /home/minh/cadence/installs/INNOVUS201/share/FoundationFlows/EXAMPLES/INNOVUS/DESIGN/GPDK/LIBS/GPDK045/timing/typical.lib
+
+read_verilog \
+    flow_rebuild/synthesis/netlist/aes_top_netlist.v
+
+hierarchy -check -top aes_top
+
+flatten
+opt_clean
+clean
+
+tee -o flow_rebuild/synthesis/reports/synth_flat_check.rpt check
+
+tee -o flow_rebuild/synthesis/reports/synth_flat_area.rpt \
+    stat -liberty \
+    /home/minh/cadence/installs/INNOVUS201/share/FoundationFlows/EXAMPLES/INNOVUS/DESIGN/GPDK/LIBS/GPDK045/timing/typical.lib

@@ -1,0 +1,64 @@
+# ============================================================
+# AES-128 ASIC synthesis
+# Tool       : Yosys 0.9
+# Top module : aes_top
+# Technology : Cadence GPDK045
+# Corner     : Typical
+# ============================================================
+
+# Standard-cell Liberty
+read_liberty -lib \
+    /home/minh/cadence/installs/INNOVUS201/share/FoundationFlows/EXAMPLES/INNOVUS/DESIGN/GPDK/LIBS/GPDK045/timing/typical.lib
+
+# Read RTL
+read_verilog -sv \
+    rtl/sbox.v \
+    rtl/addroundkey.v \
+    rtl/subbytes.v \
+    rtl/shiftrows.v \
+    rtl/mixcolumns.v \
+    rtl/key_expansion.v \
+    rtl/round.v \
+    rtl/controller.v \
+    rtl/aes_top.v
+
+# Elaborate and verify hierarchy
+hierarchy -check -top aes_top
+
+# Generic RTL synthesis.
+# -noabc prevents generic ABC mapping because technology mapping
+# will be performed later using the GPDK045 Liberty file.
+synth -top aes_top -noabc
+
+# Map flip-flops to GPDK045 sequential cells
+dfflibmap -liberty \
+    /home/minh/cadence/installs/INNOVUS201/share/FoundationFlows/EXAMPLES/INNOVUS/DESIGN/GPDK/LIBS/GPDK045/timing/typical.lib
+
+# Map combinational logic to GPDK045 standard cells
+abc -liberty \
+    /home/minh/cadence/installs/INNOVUS201/share/FoundationFlows/EXAMPLES/INNOVUS/DESIGN/GPDK/LIBS/GPDK045/timing/typical.lib
+
+# Remove unused cells and wires
+opt_clean
+clean
+
+# Select only the complete top-level design hierarchy
+hierarchy -check -top aes_top
+
+# Final structural check
+tee -o flow_rebuild/synthesis/reports/synth_check.rpt check
+
+# General synthesis statistics and cell distribution
+tee -o flow_rebuild/synthesis/reports/synth_stat.rpt stat
+
+# Standard-cell area estimate using GPDK045 Liberty
+tee -o flow_rebuild/synthesis/reports/synth_area.rpt stat -liberty \
+    /home/minh/cadence/installs/INNOVUS201/share/FoundationFlows/EXAMPLES/INNOVUS/DESIGN/GPDK/LIBS/GPDK045/timing/typical.lib
+
+# Output technology-mapped netlist
+write_verilog -noattr -noexpr -nodec \
+    flow_rebuild/synthesis/netlist/aes_top_netlist.v
+
+# JSON output for inspection/debugging
+write_json \
+    flow_rebuild/synthesis/netlist/aes_top_netlist.json
