@@ -1,143 +1,20 @@
-# ============================================================
-# Operating system and editor files
-# ============================================================
-
-.DS_Store
-Thumbs.db
-*~
-*.swp
-*.swo
-.vscode/
-.idea/
-
-# ============================================================
-# Python
-# ============================================================
-
-__pycache__/
-*.pyc
-*.pyo
-
-# ============================================================
-# Simulation outputs
-# ============================================================
-
-*.vcd
-*.fst
-*.lxt
-*.lxt2
-*.vvp
-*.wlf
-
-sim/*.log
-sim/*.vcd
-sim/*.vvp
-
-# ============================================================
-# Generic logs and temporary files
-# ============================================================
-
+# Cadence temporary files
+*.cmd
+*.cmd*
 *.log
-*.log.*
+*.log*
+*.logv
 *.jou
-*.history
+
+# Backup
+backup_before_fix/
+
+# Temporary
 *.tmp
-*.temp
-*.bak
-*.old
-*.tif
-*.tif.gz
-
-# ============================================================
-# Cadence Innovus runtime files
-# ============================================================
-
-innovus.cmd*
-innovus.log*
-innovus.logv*
-.enc.dat/
+*.dat
 *.enc.dat
-*.enc
-*.globals
-*.cts_trace
-*.timing_file_*.tif.gz
 
-checkDesign/
-audit_raw/
-timingReports/
-reportFloorplan
-dbGet
-
-innovus/checkDesign/
-innovus/audit_raw/
-innovus/timingReports/
-
-# ============================================================
-# Innovus generated outputs
-# ============================================================
-
-innovus/db/
-innovus/final/
-innovus/gds/
-innovus/netlist/
-innovus/reports/
-innovus/evaluation/reports/logs/
-
-*.gds
-*.gds2
-*.spef
-*.sdf
-
-# ============================================================
-# Reports generated during simulation and synthesis
-# ============================================================
-
-reports/*.log
-
-# ============================================================
-# Synthesis generated outputs
-# ============================================================
-
-synthesis/netlist/*.json
-synthesis/reports/*.rpt
-
-# Keep synthesized Verilog netlists when they are intentional
-# Do not ignore synthesis/netlist/*.v globally.
-
-# ============================================================
-# Root-level generated files
-# ============================================================
-
-/innovus.cmd*
-/innovus.log*
-/innovus.logv*
-/aes_top.conn.rpt
-/aes_top.conn.rpt.old
-/reportFloorplan
-/timingReports/
-/checkDesign/
-/audit_raw/
-/dbGet
-/File
-/Đã
-
-# Innovus temporary files
-innovus.log*
-innovus.logv*
-innovus.cmd*
-innovus/db/
-innovus/.timing_file*
-
-# Generated reports
-audit_raw/
-*.rpt.old
-
-# Simulation generated files
-sim/*.vvp
-sim/*.vcd
-sim/*.log
-
-# Temporary audit
-repo_tree.txt
-git_files.txt
-tracked_files.txt
+# Innovus runtime logs
+innovus/*.log*
+innovus/*.cmd*
+flow_rebuild/sta/logs/
