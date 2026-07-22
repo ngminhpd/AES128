@@ -1,0 +1,119 @@
+# AES-128 timing-oriented synthesis for Yosys + ABC
+#
+# Variables are substituted by scripts/run_synthesis_gpdk045.sh:
+#   /home/minh/cadence/installs/INNOVUS201/share/FoundationFlows/EXAMPLES/INNOVUS/DESIGN/GPDK/LIBS/GPDK045/timing/slow.lib
+#   10000
+
+# ============================================================
+# 1. Standard-cell library
+# ============================================================
+read_liberty -lib -ignore_miss_func /home/minh/cadence/installs/INNOVUS201/share/FoundationFlows/EXAMPLES/INNOVUS/DESIGN/GPDK/LIBS/GPDK045/timing/slow.lib
+
+# ============================================================
+# 2. Read RTL
+# ============================================================
+read_verilog -sv -defer \
+  rtl/sbox.v \
+  rtl/subbytes.v \
+  rtl/shiftrows.v \
+  rtl/mixcolumns.v \
+  rtl/addroundkey.v \
+  rtl/key_expansion.v \
+  rtl/round.v \
+  rtl/controller.v \
+  rtl/aes_top.v
+
+# ============================================================
+# 3. Elaborate
+# ============================================================
+hierarchy -check -top aes_top
+
+proc
+opt_expr
+opt_clean
+
+tee -o synthesis/reports/check_elaboration.rpt check
+
+write_verilog \
+  -noattr \
+  synthesis/work/aes_top_elaborated.v
+
+# ============================================================
+# 4. Flatten hierarchy
+#
+# Allows optimization across:
+# controller -> aes_top control logic -> register-input muxes
+# ============================================================
+flatten
+opt_clean -purge
+
+# ============================================================
+# 5. High-effort generic optimization
+# ============================================================
+fsm
+opt -full
+
+wreduce
+peepopt
+opt_clean
+
+# Convert arithmetic structures before technology mapping
+alumacc
+opt
+
+# Merge and share equivalent logic
+opt_muxtree
+opt_reduce
+opt_merge
+opt_expr
+opt_clean -purge
+
+# Process memories and lookup structures
+memory
+opt -full
+
+# Generic technology mapping
+techmap
+opt -full
+opt_clean -purge
+
+# Additional mux and Boolean cleanup after techmap
+opt_muxtree
+opt_reduce
+opt_merge
+opt_expr
+opt_clean -purge
+
+# ============================================================
+# 6. Standard-cell mapping
+# ============================================================
+dfflibmap -liberty /home/minh/cadence/installs/INNOVUS201/share/FoundationFlows/EXAMPLES/INNOVUS/DESIGN/GPDK/LIBS/GPDK045/timing/slow.lib
+
+# Timing-driven combinational mapping.
+# Delay is supplied in ps by run_synthesis_gpdk045.sh.
+abc \
+  -liberty /home/minh/cadence/installs/INNOVUS201/share/FoundationFlows/EXAMPLES/INNOVUS/DESIGN/GPDK/LIBS/GPDK045/timing/slow.lib \
+  -D 10000
+
+# ============================================================
+# 7. Final cleanup
+# ============================================================
+clean -purge
+opt_clean -purge
+
+hierarchy -check -top aes_top
+
+tee -o synthesis/reports/check.rpt check
+tee -o synthesis/reports/stat.rpt stat
+tee -o synthesis/reports/area.rpt stat -liberty /home/minh/cadence/installs/INNOVUS201/share/FoundationFlows/EXAMPLES/INNOVUS/DESIGN/GPDK/LIBS/GPDK045/timing/slow.lib
+
+# ============================================================
+# 8. Outputs
+# ============================================================
+write_verilog \
+  -noattr \
+  -noexpr \
+  -nodec \
+  synthesis/netlist/aes_top_netlist.v
+
+write_json synthesis/work/aes_top_netlist.json

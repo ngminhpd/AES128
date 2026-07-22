@@ -1,0 +1,21 @@
+# Logs
+*.log
+*.jou
+*.cmd
+*.history
+
+# Innovus
+*.enc
+*.enc.dat
+*.dat
+
+# Python
+__pycache__/
+*.pyc
+
+# VSCode
+.vscode/
+
+# Temporary
+tmp/
+temp/
