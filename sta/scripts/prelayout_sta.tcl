@@ -64,8 +64,13 @@ set init_lef_file [lsort -unique [list \
 set init_pwr_net VDD
 set init_gnd_net VSS
 
-init_design
 
+puts "INFO: Setting Innovus design process to 45nm"
+
+puts "INFO: Setting Innovus Design Mode to 45nm"
+setDesignMode -process 45
+
+init_design
 # all_constraint_modes trả về danh sách tên mode, ví dụ CM_AES.
 set constraint_modes [all_constraint_modes]
 
