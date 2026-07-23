@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+fail=0
+for f in analysis_views.rpt constraints.rpt check_timing.rpt setup.rpt hold.rpt setup_summary.rpt hold_summary.rpt drv.rpt reset_recovery_removal.rpt; do
+  if [[ -s "sta/reports/$f" ]]; then echo "PASS  sta/reports/$f"; else echo "FAIL  sta/reports/$f"; fail=1; fi
+done
+# Conservative textual gate. Confirm actual WNS/TNS lines manually because report formatting varies by Innovus build.
+if grep -Eqi "(VIOLATED|slack[^-]*-)" sta/reports/setup.rpt; then echo "FAIL  setup violation marker"; fail=1; else echo "PASS? setup has no obvious negative-slack marker"; fi
+if grep -Eqi "(max_transition|max_capacitance|max_fanout).*VIOLATED" sta/reports/drv.rpt; then echo "FAIL  DRV violation marker"; fail=1; else echo "PASS? no obvious DRV violation marker"; fi
+if grep -Eqi "unconstrained|no clock|not constrained" sta/reports/check_timing.rpt; then echo "FAIL  timing coverage issue"; fail=1; else echo "PASS? no obvious unconstrained endpoint marker"; fi
+exit "$fail"

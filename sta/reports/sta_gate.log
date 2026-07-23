@@ -1,0 +1,38 @@
+========================================
+ AES-128 PRE-LAYOUT STA GATE
+========================================
+PASS  report exists: sta/reports/setup_summary.rpt
+PASS  report exists: sta/reports/hold_summary.rpt
+PASS  report exists: sta/reports/reset_recovery.rpt
+PASS  report exists: sta/reports/reset_removal.rpt
+PASS  report exists: sta/reports/drv.rpt
+
+----------------------------------------
+ Setup timing
+----------------------------------------
+PASS  setup timing
+
+----------------------------------------
+ Datapath hold
+----------------------------------------
+FAIL  datapath hold violations: 1
+     |  _33849_/D f | -0.005 | VIOLATED | VIEW_HOLD | 
+
+----------------------------------------
+ Async control checks
+----------------------------------------
+WARN  async reset /RN violations: 392
+WARN  async set   /SN violations: 1
+     | _33849_/RN r | -0.157 | VIOLATED | VIEW_HOLD | 
+     | _33848_/RN r | -0.157 | VIOLATED | VIEW_HOLD | 
+     | _33847_/RN r | -0.157 | VIOLATED | VIEW_HOLD | 
+     | _33845_/SN r | -0.146 | VIOLATED | VIEW_HOLD | 
+
+----------------------------------------
+ Recovery checks
+----------------------------------------
+PASS  recovery checks
+
+========================================
+STA GATE: FAIL
+========================================
