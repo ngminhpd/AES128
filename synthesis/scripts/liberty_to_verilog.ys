@@ -1,0 +1,20 @@
+# ============================================================
+# GPDK045 Liberty -> zero-delay functional Verilog model
+#
+# Purpose:
+#   Functional gate-level simulation for academic RTL-to-GDS flow.
+#
+# Limitations:
+#   - Not an official vendor Verilog simulation model
+#   - Not valid for SDF back-annotation
+#   - Not valid for timing simulation or signoff
+# ============================================================
+
+read_liberty \
+  -ignore_miss_func \
+  -ignore_miss_dir \
+  /home/minh/cadence/installs/INNOVUS201/share/FoundationFlows/EXAMPLES/INNOVUS/DESIGN/GPDK/LIBS/GPDK045/timing/slow.lib
+
+write_verilog \
+  -noattr \
+  /home/minh/Desktop/AES128/library/verilog/gpdk045_cells_func.v

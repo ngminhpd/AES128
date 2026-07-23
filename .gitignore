@@ -1,0 +1,21 @@
+# Cadence/local files
+.cadence/
+.git_broken_*
+innovus.log
+innovus.cmd
+scripts/setup_cadence_license.sh
+
+# Generated simulation files
+sim/
+*.vvp
+
+# Generated EDA databases
+synthesis/work/
+sta/checkpoints/
+sta/logs/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
