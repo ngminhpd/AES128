@@ -1,130 +1,151 @@
-# AES-128 ASIC Design — Synthesis and Pre-layout STA
+# AES-128 ASIC RTL-to-GDSII
 
-Repository này lưu trữ phần thiết kế RTL, Logic Synthesis và Pre-layout Static Timing Analysis của lõi mã hóa AES-128.
+Academic implementation of an AES-128 encryption core from synthesizable
+Verilog RTL through physical design and GDSII export using Yosys, Cadence
+Innovus 20.10, and the educational GPDK045 standard-cell library.
 
-## Project Scope
+The primary implementation target is a 10 ns clock period (100 MHz). The
+repository is intended as a reproducible Physical Design internship portfolio
+project, not as a foundry-signoff tapeout.
 
-Đã hoàn thành:
+## Final Status
 
-- RTL Design bằng Verilog HDL
-- RTL Verification
-- Logic Synthesis bằng Yosys + ABC
-- Technology Mapping với thư viện GPDK045
-- Pre-layout Static Timing Analysis bằng Cadence Innovus
+| Stage | Result |
+|---|---|
+| RTL design and verification | PASS |
+| Logic synthesis and technology mapping | PASS |
+| Gate-level simulation | PASS |
+| Pre-layout MMMC STA | Baseline characterized |
+| Floorplan and power planning | PASS |
+| Placement and pre-CTS optimization | PASS |
+| Clock-tree synthesis | PASS |
+| Post-CTS setup/hold optimization | PASS |
+| Signal routing and post-route optimization | PASS |
+| Filler/tie-cell insertion | PASS |
+| Final timing and DRV closure | PASS |
+| DRC and connectivity verification | PASS |
+| DEF/GDS/SDC/SPEF/netlist/checkpoint export | PASS |
 
-Chưa thực hiện:
+## Key Results
 
-- Floorplanning
-- Placement
-- Clock Tree Synthesis
-- Routing
-- Post-layout STA
+| Metric | Result |
+|---|---:|
+| Target clock | 10.000 ns (100 MHz) |
+| Mapped synthesis cells | 17,179 |
+| Final post-route setup WNS/TNS | +4.137 ns / 0.000 ns |
+| Final post-route hold WNS/TNS | +0.021 ns / 0.000 ns |
+| Final timing violating paths | 0 |
+| Max-transition/max-capacitance violations | 0 / 0 |
+| Functional standard-cell utilization | 56.953% |
+| Utilization including fillers | 98.727% |
+| Final DRC violations | 0 |
+| Final connectivity violations | 0 |
+| Floating instance pins | 0 |
+| Process antenna violations | 0 |
 
-## Development Environment
+The final netlist contains an explicit `TIEHI` cell for the reset synchronizer
+constant input. Two targeted post-route cell-sizing ECOs close the final
+max-transition violations:
 
-- Ubuntu 24.04
-- Nix
-- Yosys
-- ABC
-- Cadence Innovus
-- GPDK045 Standard Cell Library
+- `_23975_`: `NAND4BBXL` to `NAND4BBX1`
+- `_23340_`: `NAND3BXL` to `NAND3BX1`
 
 ## Repository Structure
 
+```text
 AES128/
-├── rtl/
-├── tb/
-├── library/
-├── synthesis/
-│   ├── scripts/
-│   ├── netlist/
-│   └── reports/
-├── sta/
-│   ├── scripts/
-│   ├── inputs/
-│   └── reports/
-├── .gitignore
-└── README.md
+├── rtl/                       # AES-128 synthesizable RTL
+├── tb/                        # RTL and unit-level testbenches
+├── library/verilog/           # Functional standard-cell models
+├── constraints/               # Functional and reset SDC files
+├── synthesis/                 # Yosys scripts, mapped netlist, reports
+├── sta/                       # Pre-layout MMMC STA scripts and reports
+├── physical_design_gpdk045/   # Innovus stage scripts, reports, final results
+├── config/                    # Project-wide environment configuration
+└── scripts/                   # RTL, synthesis, GLS, and STA launch scripts
+```
 
-## Logic Synthesis
+See [`physical_design_gpdk045/README.md`](physical_design_gpdk045/README.md)
+for the detailed stage-by-stage Physical Design flow.
 
-Flow:
+## Main Flow
 
-1. RTL Elaboration
-2. Hierarchy Check
-3. Logic Optimization
-4. Technology Mapping
-5. Flip-Flop Mapping
-6. ABC Timing Optimization
-7. Gate-Level Netlist Generation
+1. Verify AES-128 RTL and unit testbenches.
+2. Synthesize and map `aes_top` to GPDK045 standard cells.
+3. Run gate-level simulation.
+4. Characterize the pre-layout setup, hold, reset, and DRV baseline.
+5. Initialize Innovus with slow/setup and fast/hold MMMC views.
+6. Build the floorplan, pin assignment, and VDD/VSS power grid.
+7. Place and optimize standard cells.
+8. Build and optimize the propagated clock tree.
+9. Route signals, extract parasitics, and close setup/hold/DRV.
+10. Insert tie/filler cells, verify, and export final deliverables.
 
-### Synthesis Results
+## Common Commands
 
-| Item | Result |
-|------|--------|
-| Standard Cells | 17,313 |
-| Internal Signals | 31,874 |
-| Inputs | 650 |
-| Outputs | 393 |
+Set the local GPDK045 installation:
 
-Main outputs:
+```bash
+export GPDK045_DIR="$HOME/cadence/installs/INNOVUS201/share/FoundationFlows/EXAMPLES/INNOVUS/DESIGN/GPDK/LIBS/GPDK045"
+```
 
-- synthesis/netlist/aes_top_netlist.v
-- synthesis/reports/stat.rpt
-- synthesis/reports/check.rpt
+Run RTL verification and synthesis:
 
-## Pre-layout Static Timing Analysis
+```bash
+./scripts/run_all_rtl_tests.sh
+./scripts/run_synthesis_gpdk045.sh
+./scripts/check_synth_gate.sh
+./scripts/run_gls.sh
+```
 
-### Setup Timing
+Run pre-layout STA:
 
-| Parameter | Value |
-|-----------|-------|
-| Clock Period | 10 ns |
-| Arrival Time | 8.101 ns |
-| Required Time | 9.731 ns |
-| Setup Slack | +1.631 ns |
+```bash
+./scripts/run_prelayout_sta.sh
+./scripts/check_sta_gate.sh
+```
 
-Result:
+Audit Physical Design inputs:
 
-PASS
+```bash
+./physical_design_gpdk045/check_inputs.sh
+```
 
-### Hold Timing
+Physical Design is split into independently restorable Innovus stages. For
+example:
 
-Worst Hold Slack:
+```bash
+cd physical_design_gpdk045
+./run_stage.sh 00_init_design
+./run_stage.sh 01_floorplan_pins
+./run_stage.sh 02_power_planning
+```
 
--0.005 ns
+Continue with scripts `03` through `13` after each stage gate passes.
 
-Result:
+## Final Deliverables
 
-FAIL (Minor Violation)
+```text
+physical_design_gpdk045/results/
+├── def/aes_top_final_10ns.def
+├── gds/aes_top_final_10ns.gds
+├── netlist/aes_top_postroute_10ns.v
+├── sdc/aes_top_final_10ns.sdc
+└── spef/aes_top_final_10ns.spef
+```
 
-### Recovery Timing
+DEF, GDS, and SPEF are stored with Git LFS. Innovus checkpoints and runtime
+logs are intentionally excluded from version control.
 
-PASS
+## Scope and Limitations
 
-### Asynchronous Control
+- GPDK045 is an educational/sample PDK.
+- No compatible TAP/ENDCAP cells were available in the supplied library.
+- The supplied library did not include a signoff QRC tech/cap-table file;
+  Innovus used internally generated low-effort post-route RC data.
+- No foundry stream-out map was available; GDS uses Innovus internal/default
+  mapping.
+- Innovus `verify_drc` is not a replacement for foundry signoff DRC/LVS.
 
-| Type | Count |
-|------|------:|
-| RN | 392 |
-| SN | 1 |
-
-## STA Summary
-
-| Check | Result |
-|-------|--------|
-| Setup | PASS |
-| Hold | FAIL (-0.005 ns) |
-| Recovery | PASS |
-| RN | 392 |
-| SN | 1 |
-
-## Current Status
-
-| Stage | Status |
-|------|--------|
-| RTL Design | Completed |
-| RTL Verification | Completed |
-| Logic Synthesis | Completed |
-| Pre-layout STA | Completed |
-| Physical Design | Not Started |
+The exported GDS and reported timing therefore demonstrate an academic
+RTL-to-GDSII implementation flow, not manufacturing signoff.

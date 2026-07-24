@@ -1,0 +1,25 @@
+VERIFY_CONNECTIVITY use new engine.
+
+******** Start: VERIFY CONNECTIVITY ********
+Start Time: Fri Jul 24 17:52:19 2026
+
+Design Name: aes_top
+Database Units: 2000
+Design Boundary: (0.0000, 0.0000) (315.4000, 313.8800)
+Error Limit = 100000; Warning Limit = 100000
+Check all nets
+**** 17:52:20 **** Processed 5000 nets.
+**** 17:52:20 **** Processed 10000 nets.
+**** 17:52:20 **** Processed 15000 nets.
+
+Begin Summary 
+  Found no problems or warnings.
+End Summary
+
+End Time: Fri Jul 24 17:52:20 2026
+Time Elapsed: 0:00:01.0
+
+******** End: VERIFY CONNECTIVITY ********
+  Verification Complete : 0 Viols.  0 Wrngs.
+  (CPU Time: 0:00:00.9  MEM: 0.000M)
+

@@ -19,3 +19,16 @@ sta/logs/
 *.bak
 *.swp
 *~
+
+# Physical-design runtime databases and temporary outputs
+innovus.log*
+innovus.cmd*
+innovus.logv*
+checkDesign/
+timingReports/
+aes_top.conn.rpt*
+aes_top.geom.rpt*
+physical_design_gpdk045/checkpoints/
+physical_design_gpdk045/logs/
+physical_design_gpdk045/checkDesign/
+physical_design_gpdk045/timingReports/
