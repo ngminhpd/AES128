@@ -1,0 +1,237 @@
+Clock tree timing engine global stage delay update for DC_SETUP_SLOW:setup.early...
+Clock tree timing engine global stage delay update for DC_SETUP_SLOW:setup.early done. (took cpu=0:00:00.0 real=0:00:00.0)
+Clock tree timing engine global stage delay update for DC_SETUP_SLOW:setup.late...
+Clock tree timing engine global stage delay update for DC_SETUP_SLOW:setup.late done. (took cpu=0:00:00.0 real=0:00:00.0)
+Clock tree timing engine global stage delay update for DC_HOLD_FAST:hold.early...
+Clock tree timing engine global stage delay update for DC_HOLD_FAST:hold.early done. (took cpu=0:00:00.0 real=0:00:00.0)
+Clock tree timing engine global stage delay update for DC_HOLD_FAST:hold.late...
+Clock tree timing engine global stage delay update for DC_HOLD_FAST:hold.late done. (took cpu=0:00:00.0 real=0:00:00.0)
+
+Skew Group Structure:
+=====================
+
+---------------------------------------------------------------------
+Skew Group        Sources    Constrained Sinks    Unconstrained Sinks
+---------------------------------------------------------------------
+AES_CLK/CM_AES       1              395                    0
+---------------------------------------------------------------------
+
+Skew Group Summary:
+===================
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Timing Corner                Skew Group        ID Target    Min ID    Max ID    Avg ID    Std.Dev. ID    Skew Target Type    Skew Target    Skew     Skew window occupancy
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DC_SETUP_SLOW:setup.early    AES_CLK/CM_AES        -        0.106     0.141     0.130        0.008       ignored                  -         0.035              -
+DC_SETUP_SLOW:setup.late     AES_CLK/CM_AES    none         0.106     0.141     0.130        0.008       auto computed        0.081         0.035    100% {0.106, 0.141}
+DC_HOLD_FAST:hold.early      AES_CLK/CM_AES        -        0.048     0.083     0.071        0.008       ignored                  -         0.035              -
+DC_HOLD_FAST:hold.late       AES_CLK/CM_AES        -        0.048     0.083     0.071        0.008       ignored                  -         0.035              -
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+* - indicates that target was not met.
+
+Skew Group Min/Max path pins:
+=============================
+
+-----------------------------------------------------------------------------------
+Timing Corner                Skew Group        Min ID    PathID    Max ID    PathID
+-----------------------------------------------------------------------------------
+DC_SETUP_SLOW:setup.early    AES_CLK/CM_AES    0.106       1       0.141       2
+-    min _33222_/CK
+-    max _33469_/CK
+DC_SETUP_SLOW:setup.late     AES_CLK/CM_AES    0.106       3       0.141       4
+-    min _33222_/CK
+-    max _33469_/CK
+DC_HOLD_FAST:hold.early      AES_CLK/CM_AES    0.048       5       0.083       6
+-    min _33222_/CK
+-    max _33458_/CK
+DC_HOLD_FAST:hold.late       AES_CLK/CM_AES    0.048       7       0.083       8
+-    min _33222_/CK
+-    max _33458_/CK
+-----------------------------------------------------------------------------------
+
+Timing for timing corner DC_SETUP_SLOW:setup.early, min clock_path:
+===================================================================
+
+PathID    : 1
+Path type : skew group AES_CLK/CM_AES (path 1 of 1)
+Start     : clk
+End       : _33222_/CK
+Delay     : 0.106
+
+------------------------------------------------------------------------------------------------
+Name  Lib cell   Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                        (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace -----------------------------------------------------------------------------
+clk
+-     -          rise   -       0.000   0.004  0.080  (315.300,0.000)   -            7    
+CTS_ccl_a_buf_00028/A
+-     CLKBUFX12  rise   0.004   0.004   0.043  -      (279.300,32.965)   68.965   -       
+CTS_ccl_a_buf_00028/Y
+-     CLKBUFX12  rise   0.100   0.104   0.081  0.049  (277.300,32.585)    2.380     39    
+_33222_/CK
+-     DFFQX4     rise   0.001   0.106   0.081  -      (276.900,36.005)    3.820   -       
+------------------------------------------------------------------------------------------------
+
+Timing for timing corner DC_SETUP_SLOW:setup.early, max clock_path:
+===================================================================
+
+PathID    : 2
+Path type : skew group AES_CLK/CM_AES (path 1 of 1)
+Start     : clk
+End       : _33341_/CK
+Delay     : 0.141
+
+-------------------------------------------------------------------------------------------------
+Name  Lib cell   Event  Incr   Arrival  Slew   Cap    Location           Distance  Fanout  Status
+                        (ns)   (ns)     (ns)   (pF)                      (um)              
+-- Clockpath trace ------------------------------------------------------------------------------
+clk
+-     -          rise   -       0.000   0.004  0.080  (315.300,0.000)    -            7    
+CTS_ccl_a_buf_00024/A
+-     CLKBUFX16  rise   0.025   0.025   0.061  -      (200.900,207.385)  321.785   -       
+CTS_ccl_a_buf_00024/Y
+-     CLKBUFX16  rise   0.107   0.132   0.087  0.071  (197.900,207.575)    3.190     60    
+_33341_/CK
+-     DFFQX4     rise   0.009   0.141   0.089  -      (150.500,237.785)   77.610   -       
+-------------------------------------------------------------------------------------------------
+
+Timing for timing corner DC_SETUP_SLOW:setup.late, min clock_path:
+==================================================================
+
+PathID    : 3
+Path type : skew group AES_CLK/CM_AES (path 1 of 1)
+Start     : clk
+End       : _33222_/CK
+Delay     : 0.106
+
+------------------------------------------------------------------------------------------------
+Name  Lib cell   Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                        (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace -----------------------------------------------------------------------------
+clk
+-     -          rise   -       0.000   0.004  0.080  (315.300,0.000)   -            7    
+CTS_ccl_a_buf_00028/A
+-     CLKBUFX12  rise   0.004   0.004   0.043  -      (279.300,32.965)   68.965   -       
+CTS_ccl_a_buf_00028/Y
+-     CLKBUFX12  rise   0.100   0.104   0.081  0.049  (277.300,32.585)    2.380     39    
+_33222_/CK
+-     DFFQX4     rise   0.001   0.106   0.081  -      (276.900,36.005)    3.820   -       
+------------------------------------------------------------------------------------------------
+
+Timing for timing corner DC_SETUP_SLOW:setup.late, max clock_path:
+==================================================================
+
+PathID    : 4
+Path type : skew group AES_CLK/CM_AES (path 1 of 1)
+Start     : clk
+End       : _33341_/CK
+Delay     : 0.141
+
+-------------------------------------------------------------------------------------------------
+Name  Lib cell   Event  Incr   Arrival  Slew   Cap    Location           Distance  Fanout  Status
+                        (ns)   (ns)     (ns)   (pF)                      (um)              
+-- Clockpath trace ------------------------------------------------------------------------------
+clk
+-     -          rise   -       0.000   0.004  0.080  (315.300,0.000)    -            7    
+CTS_ccl_a_buf_00024/A
+-     CLKBUFX16  rise   0.025   0.025   0.061  -      (200.900,207.385)  321.785   -       
+CTS_ccl_a_buf_00024/Y
+-     CLKBUFX16  rise   0.107   0.132   0.087  0.071  (197.900,207.575)    3.190     60    
+_33341_/CK
+-     DFFQX4     rise   0.009   0.141   0.089  -      (150.500,237.785)   77.610   -       
+-------------------------------------------------------------------------------------------------
+
+Timing for timing corner DC_HOLD_FAST:hold.early, min clock_path:
+=================================================================
+
+PathID    : 5
+Path type : skew group AES_CLK/CM_AES (path 1 of 1)
+Start     : clk
+End       : _33222_/CK
+Delay     : 0.048
+
+------------------------------------------------------------------------------------------------
+Name  Lib cell   Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                        (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace -----------------------------------------------------------------------------
+clk
+-     -          rise   -       0.000   0.004  0.082  (315.300,0.000)   -            7    
+CTS_ccl_a_buf_00028/A
+-     CLKBUFX12  rise   0.004   0.004   0.045  -      (279.300,32.965)   68.965   -       
+CTS_ccl_a_buf_00028/Y
+-     CLKBUFX12  rise   0.042   0.047   0.038  0.051  (277.300,32.585)    2.380     39    
+_33222_/CK
+-     DFFQX4     rise   0.001   0.048   0.039  -      (276.900,36.005)    3.820   -       
+------------------------------------------------------------------------------------------------
+
+Timing for timing corner DC_HOLD_FAST:hold.early, max clock_path:
+=================================================================
+
+PathID    : 6
+Path type : skew group AES_CLK/CM_AES (path 1 of 1)
+Start     : clk
+End       : _33347_/CK
+Delay     : 0.083
+
+-------------------------------------------------------------------------------------------------
+Name  Lib cell   Event  Incr   Arrival  Slew   Cap    Location           Distance  Fanout  Status
+                        (ns)   (ns)     (ns)   (pF)                      (um)              
+-- Clockpath trace ------------------------------------------------------------------------------
+clk
+-     -          rise   -       0.000   0.004  0.082  (315.300,0.000)    -            7    
+CTS_ccl_a_buf_00022/A
+-     CLKBUFX20  rise   0.026   0.026   0.064  -      (200.300,210.805)  325.805   -       
+CTS_ccl_a_buf_00022/Y
+-     CLKBUFX20  rise   0.040   0.066   0.038  0.079  (196.500,210.425)    4.180     56    
+_33347_/CK
+-     DFFQX4     rise   0.017   0.083   0.054  -      (82.700,240.255)   143.630   -       
+-------------------------------------------------------------------------------------------------
+
+Timing for timing corner DC_HOLD_FAST:hold.late, min clock_path:
+================================================================
+
+PathID    : 7
+Path type : skew group AES_CLK/CM_AES (path 1 of 1)
+Start     : clk
+End       : _33222_/CK
+Delay     : 0.048
+
+------------------------------------------------------------------------------------------------
+Name  Lib cell   Event  Incr   Arrival  Slew   Cap    Location          Distance  Fanout  Status
+                        (ns)   (ns)     (ns)   (pF)                     (um)              
+-- Clockpath trace -----------------------------------------------------------------------------
+clk
+-     -          rise   -       0.000   0.004  0.082  (315.300,0.000)   -            7    
+CTS_ccl_a_buf_00028/A
+-     CLKBUFX12  rise   0.004   0.004   0.045  -      (279.300,32.965)   68.965   -       
+CTS_ccl_a_buf_00028/Y
+-     CLKBUFX12  rise   0.042   0.047   0.038  0.051  (277.300,32.585)    2.380     39    
+_33222_/CK
+-     DFFQX4     rise   0.001   0.048   0.039  -      (276.900,36.005)    3.820   -       
+------------------------------------------------------------------------------------------------
+
+Timing for timing corner DC_HOLD_FAST:hold.late, max clock_path:
+================================================================
+
+PathID    : 8
+Path type : skew group AES_CLK/CM_AES (path 1 of 1)
+Start     : clk
+End       : _33347_/CK
+Delay     : 0.083
+
+-------------------------------------------------------------------------------------------------
+Name  Lib cell   Event  Incr   Arrival  Slew   Cap    Location           Distance  Fanout  Status
+                        (ns)   (ns)     (ns)   (pF)                      (um)              
+-- Clockpath trace ------------------------------------------------------------------------------
+clk
+-     -          rise   -       0.000   0.004  0.082  (315.300,0.000)    -            7    
+CTS_ccl_a_buf_00022/A
+-     CLKBUFX20  rise   0.026   0.026   0.064  -      (200.300,210.805)  325.805   -       
+CTS_ccl_a_buf_00022/Y
+-     CLKBUFX20  rise   0.040   0.066   0.038  0.079  (196.500,210.425)    4.180     56    
+_33347_/CK
+-     DFFQX4     rise   0.017   0.083   0.054  -      (82.700,240.255)   143.630   -       
+-------------------------------------------------------------------------------------------------
+
+

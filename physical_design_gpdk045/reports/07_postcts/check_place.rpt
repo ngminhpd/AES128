@@ -1,0 +1,7 @@
+**Info: (IMPSP-307): Design contains fractional 17 cells.
+Begin checking placement ... (start mem=1478.5M, init mem=1510.5M)
+*info: Placed = 18404          (Fixed = 7)
+*info: Unplaced = 0           
+Placement Density:56.95%(42912/75349)
+Placement Density (including fixed std cells):56.95%(42912/75349)
+Finished checkPlace (total: cpu=0:00:00.2, real=0:00:00.0; vio checks: cpu=0:00:00.2, real=0:00:00.0; mem=1510.5M)

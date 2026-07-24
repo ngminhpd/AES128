@@ -1,0 +1,104 @@
+Creating directory checkDesign.
+**WARN: (IMPREPO-207):	There are 17 Cells dimensions not multiple integer of site.
+**Info: (IMPSP-307): Design contains fractional 17 cells.
+Estimated cell power/ground rail width = 0.213 um
+Begin checking placement ... (start mem=1082.1M, init mem=1082.8M)
+*info: Recommended don't use cell = 0           
+*info: Placed = 0             
+*info: Unplaced = 17179       
+Placement Density:70.03%(43677/62365)
+Placement Density (including fixed std cells):70.03%(43677/62365)
+Finished checkPlace (total: cpu=0:00:00.1, real=0:00:00.0; vio checks: cpu=0:00:00.0, real=0:00:00.0; mem=1082.8M)
+############################################################################
+# Innovus Netlist Design Rule Check
+# Fri Jul 24 14:56:09 2026
+
+############################################################################
+Design: aes_top
+
+------ Design Summary:
+Total Standard Cell Number   (cells) : 17179
+Total Block Cell Number      (cells) : 0
+Total I/O Pad Cell Number    (cells) : 0
+Total Standard Cell Area     ( um^2) : 43677.24
+Total Block Cell Area        ( um^2) : 0.00
+Total I/O Pad Cell Area      ( um^2) : 0.00
+
+------ Design Statistics:
+
+Number of Instances            : 17179
+Number of Non-uniquified Insts : 17179
+Number of Nets                 : 17441
+Average number of Pins per Net : 4.10
+Maximum number of Pins in Net  : 396
+
+------ I/O Port summary
+
+Number of Primary I/O Ports    : 389
+Number of Input Ports          : 259
+Number of Output Ports         : 130
+Number of Bidirectional Ports  : 0
+Number of Power/Ground Ports   : 0
+Number of Floating Ports                     *: 0
+Number of Ports Connected to Multiple Pads   *: 0
+Number of Ports Connected to Core Instances   : 389
+**WARN: (IMPREPO-202):	There are 389 Ports connected to core instances.
+
+------ Design Rule Checking:
+
+Number of Output Pins connect to Power/Ground *: 0
+Number of Insts with Input Pins tied together ?: 0
+Number of TieHi/Lo term nets not connected to instance's PG terms ?: 0
+**WARN: (IMPDB-2136):	Input term 'D' of  instance '_33579_' does not connect to a 'TieHi ' net. The netlist is not correct or the net for connecting tie high/low signals is not specified. To resolve this problem, check your netlist or run globalNetConnect to specify the tie high/low signal nets.
+Number of Input/InOut Floating Pins            : 1
+Number of Output Floating Pins                 : 0
+Number of Output Term Marked TieHi/Lo         *: 0
+
+**WARN: (IMPREPO-218):	There are 1 Floating Instance terminals.
+Number of nets with tri-state drivers          : 0
+Number of nets with parallel drivers           : 0
+Number of nets with multiple drivers           : 0
+Number of nets with no driver (No FanIn)       : 0
+Number of Output Floating nets (No FanOut)     : 0
+Number of High Fanout nets (>50)               : 95
+**WARN: (IMPREPO-227):	There are 95 High Fanout nets (>50).
+**WARN: (IMPREPO-213):	There are 389 I/O Pins connected to Non-IO Insts.
+Checking for any assigns in the netlist...
+Assigns in module aes_top
+  u_controller.state[1] done
+Checking routing tracks.....
+Checking other grids.....
+Checking FINFET Grid is on Manufacture Grid.....
+
+Checking core/die box is on Grid.....
+
+WARNING (IMPFP-7236): DIE's corner: (249.9250000000 , 249.6600000000) is NOT on PlacementGrid,  Please use command getFPlanMode to check current Grid settings, use command setFPlanMode to change which grid to snap to. And use command get_snap_grid_info to get grids' offset and pitch. Command floorplan can be used to fix this issue.
+WARNING (IMPFP-7238): CORE's corner: (249.9250000000 , 249.6600000000) is NOT on PlacementGrid,  Please use command getFPlanMode to check current Grid settings, use command setFPlanMode to change which grid to snap to. And use command get_snap_grid_info to get grids' offset and pitch. Command floorplan can be used to fix this issue.
+Checking snap rule ......
+
+Checking Row is on grid......
+
+INFO (IMPFP-7241): Tech site CoreSite has no symmetry Y. 	Current symmetry setting : isSymmetryR90 false; isSymmetryX : false; isSymmetryY : false;
+
+Checking AreaIO row.....
+Checking routing blockage.....
+Checking components.....
+Checking constraints (guide/region/fence).....
+Checking groups.....
+Checking Ptn Core Box.....
+
+Checking Preroutes.....
+No. of regular pre-routes not on tracks : 0 
+ Design check done.
+Report saved in file checkDesign/aes_top.main.htm.ascii
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPDB-2136           1  %s term '%s' of %s instance '%s' does no...
+WARNING   IMPREPO-227          1  There are %d High Fanout nets (>50).     
+WARNING   IMPREPO-202          1  There are %d Ports connected to core ins...
+WARNING   IMPREPO-207          1  There are %d Cells dimensions not multip...
+WARNING   IMPREPO-213          1  There are %d I/O Pins connected to Non-I...
+WARNING   IMPREPO-218          1  There are %d Floating Instance terminals...
+*** Message Summary: 6 warning(s), 0 error(s)
+

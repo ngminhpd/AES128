@@ -1,0 +1,96 @@
+**WARN: (IMPREPO-207):	There are 17 Cells dimensions not multiple integer of site.
+**Info: (IMPSP-307): Design contains fractional 17 cells.
+Begin checking placement ... (start mem=1857.7M, init mem=1889.7M)
+*info: Recommended don't use cell = 0           
+*info: Placed = 42383          (Fixed = 7)
+*info: Unplaced = 0           
+Placement Density:98.73%(74390/75349)
+Placement Density (including fixed std cells):98.73%(74390/75349)
+Finished checkPlace (total: cpu=0:00:00.5, real=0:00:01.0; vio checks: cpu=0:00:00.4, real=0:00:01.0; mem=1889.7M)
+############################################################################
+# Innovus Netlist Design Rule Check
+# Fri Jul 24 18:24:58 2026
+
+############################################################################
+Design: aes_top
+
+------ Design Summary:
+Total Standard Cell Number   (cells) : 42383
+Total Block Cell Number      (cells) : 0
+Total I/O Pad Cell Number    (cells) : 0
+Total Standard Cell Area     ( um^2) : 74389.94
+Total Block Cell Area        ( um^2) : 0.00
+Total I/O Pad Cell Area      ( um^2) : 0.00
+
+------ Design Statistics:
+
+Number of Instances            : 42383
+Number of Non-uniquified Insts : 42372
+Number of Nets                 : 18667
+Average number of Pins per Net : 3.96
+Maximum number of Pins in Net  : 80
+
+------ I/O Port summary
+
+Number of Primary I/O Ports    : 389
+Number of Input Ports          : 259
+Number of Output Ports         : 130
+Number of Bidirectional Ports  : 0
+Number of Power/Ground Ports   : 0
+Number of Floating Ports                     *: 0
+Number of Ports Connected to Multiple Pads   *: 0
+Number of Ports Connected to Core Instances   : 389
+**WARN: (IMPREPO-202):	There are 389 Ports connected to core instances.
+
+------ Design Rule Checking:
+
+Number of Output Pins connect to Power/Ground *: 0
+Number of Insts with Input Pins tied together ?: 0
+Number of TieHi/Lo term nets not connected to instance's PG terms ?: 0
+Number of Input/InOut Floating Pins            : 0
+Number of Output Floating Pins                 : 0
+Number of Output Term Marked TieHi/Lo         *: 0
+
+Number of nets with tri-state drivers          : 0
+Number of nets with parallel drivers           : 0
+Number of nets with multiple drivers           : 0
+Number of nets with no driver (No FanIn)       : 0
+Number of Output Floating nets (No FanOut)     : 0
+Number of High Fanout nets (>50)               : 110
+**WARN: (IMPREPO-227):	There are 110 High Fanout nets (>50).
+**WARN: (IMPREPO-213):	There are 389 I/O Pins connected to Non-IO Insts.
+Checking for any assigns in the netlist...
+Assigns in module aes_top
+  u_controller.state[1] done
+Checking routing tracks.....
+Checking other grids.....
+Checking FINFET Grid is on Manufacture Grid.....
+
+Checking core/die box is on Grid.....
+
+Checking snap rule ......
+
+Checking Row is on grid......
+
+INFO (IMPFP-7241): Tech site CoreSite has no symmetry Y. 	Current symmetry setting : isSymmetryR90 false; isSymmetryX : false; isSymmetryY : false;
+
+Checking AreaIO row.....
+Checking routing blockage.....
+Checking components.....
+Checking constraints (guide/region/fence).....
+Checking groups.....
+Checking Ptn Core Box.....
+
+Checking Preroutes.....
+No. of regular pre-routes not on tracks : 0 
+ Design check done.
+Report saved in file checkDesign/aes_top.main.htm.ascii
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPREPO-227          1  There are %d High Fanout nets (>50).     
+WARNING   IMPREPO-202          1  There are %d Ports connected to core ins...
+WARNING   IMPREPO-207          1  There are %d Cells dimensions not multip...
+WARNING   IMPREPO-213          1  There are %d I/O Pins connected to Non-I...
+*** Message Summary: 4 warning(s), 0 error(s)
+
