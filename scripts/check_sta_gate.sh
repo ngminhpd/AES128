@@ -2,7 +2,6 @@
 set -u
 
 REPORT_DIR="sta/reports"
-
 SETUP_SUMMARY="$REPORT_DIR/setup_summary.rpt"
 HOLD_SUMMARY="$REPORT_DIR/hold_summary.rpt"
 RECOVERY_REPORT="$REPORT_DIR/reset_recovery.rpt"
@@ -12,15 +11,56 @@ DRV_REPORT="$REPORT_DIR/drv.rpt"
 status=0
 
 check_file() {
-    local file="$1"
-
-    if [[ ! -s "$file" ]]; then
-        echo "FAIL  missing or empty: $file"
+    if [[ ! -s "$1" ]]; then
+        echo "FAIL  missing or empty: $1"
         status=1
-        return 1
+    else
+        echo "PASS  report exists: $1"
     fi
+}
 
-    echo "PASS  report exists: $file"
+count_drv_rows() {
+    local check_type="$1"
+
+    awk -v kind="$check_type" '
+        index($0, "Check type : " kind) {
+            inside = 1
+            next
+        }
+
+        inside && /^Check type :/ {
+            inside = 0
+        }
+
+        inside && /\|[[:space:]]*VIEW_[^|]*\|[[:space:]]*$/ {
+            count++
+        }
+
+        END {
+            print count + 0
+        }
+    ' "$DRV_REPORT"
+}
+
+check_async_report() {
+    local label="$1"
+    local pattern="$2"
+    local report="$3"
+
+    if grep -qiE 'No constrained timing paths|No paths found' "$report"; then
+        echo "FAIL  $label was not analyzed"
+        status=1
+    elif grep -qi 'VIOLATED' "$report"; then
+        echo "FAIL  $label violation found"
+        grep -i 'VIOLATED' "$report" | head -10
+        status=1
+    elif grep -qi "$pattern Check" "$report"; then
+        echo "PASS  $label paths analyzed and met"
+        grep -iE 'Path [0-9]+:|Slack Time' "$report" | head -10
+    else
+        echo "FAIL  $label report contains no recognized timing path"
+        status=1
+    fi
 }
 
 echo "========================================"
@@ -35,78 +75,56 @@ check_file "$DRV_REPORT"
 
 echo
 echo "----------------------------------------"
-echo " Setup timing"
+echo " Functional setup"
 echo "----------------------------------------"
 
-if grep -qi "VIOLATED" "$SETUP_SUMMARY"; then
-    echo "FAIL  setup timing has violations"
-    grep -i "VIOLATED" "$SETUP_SUMMARY" | head -10
+if grep -qi 'VIOLATED' "$SETUP_SUMMARY"; then
+    echo "FAIL  setup violations found"
+    grep -i 'VIOLATED' "$SETUP_SUMMARY" | head -10
     status=1
 else
-    echo "PASS  setup timing"
+    echo "PASS  functional setup timing"
 fi
 
 echo
 echo "----------------------------------------"
-echo " Datapath hold"
+echo " Functional hold"
 echo "----------------------------------------"
 
-d_hold_count=$(
-    grep -i "VIOLATED" "$HOLD_SUMMARY" 2>/dev/null \
-    | grep -c "/D" || true
-)
+hold_count=$(grep -ic 'VIOLATED' "$HOLD_SUMMARY" 2>/dev/null || true)
 
-if (( d_hold_count > 0 )); then
-    echo "FAIL  datapath hold violations: $d_hold_count"
-    grep -i "VIOLATED" "$HOLD_SUMMARY" \
-        | grep "/D" \
-        | head -10
+if (( hold_count > 0 )); then
+    echo "FAIL  hold violations: $hold_count"
+    grep -i 'VIOLATED' "$HOLD_SUMMARY" | head -10
     status=1
 else
-    echo "PASS  datapath hold timing"
+    echo "PASS  functional hold timing"
 fi
 
 echo
 echo "----------------------------------------"
-echo " Async control checks"
+echo " Reset timing"
 echo "----------------------------------------"
 
-rn_count=$(
-    grep -i "VIOLATED" "$REMOVAL_REPORT" 2>/dev/null \
-    | grep -c "/RN" || true
-)
-
-sn_count=$(
-    grep -i "VIOLATED" "$REMOVAL_REPORT" 2>/dev/null \
-    | grep -c "/SN" || true
-)
-
-echo "WARN  async reset /RN violations: $rn_count"
-echo "WARN  async set   /SN violations: $sn_count"
-
-if (( rn_count > 0 )); then
-    grep -i "VIOLATED" "$REMOVAL_REPORT" \
-        | grep "/RN" \
-        | head -3
-fi
-
-if (( sn_count > 0 )); then
-    grep -i "VIOLATED" "$REMOVAL_REPORT" \
-        | grep "/SN" \
-        | head -3
-fi
+check_async_report "recovery" "Recovery" "$RECOVERY_REPORT"
+check_async_report "removal" "Removal" "$REMOVAL_REPORT"
 
 echo
 echo "----------------------------------------"
-echo " Recovery checks"
+echo " Design-rule constraints"
 echo "----------------------------------------"
 
-if grep -qi "VIOLATED" "$RECOVERY_REPORT"; then
-    echo "FAIL  recovery violations found"
-    grep -i "VIOLATED" "$RECOVERY_REPORT" | head -10
+tran_count=$(count_drv_rows max_transition)
+cap_count=$(count_drv_rows max_capacitance)
+
+echo "INFO  max-transition violations: $tran_count"
+echo "INFO  max-capacitance violations: $cap_count"
+
+if (( tran_count > 0 || cap_count > 0 )); then
+    echo "FAIL  DRV violations remain for physical optimization"
     status=1
 else
-    echo "PASS  recovery checks"
+    echo "PASS  transition and capacitance constraints"
 fi
 
 echo
@@ -119,5 +137,4 @@ else
 fi
 
 echo "========================================"
-
 exit "$status"

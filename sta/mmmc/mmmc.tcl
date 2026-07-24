@@ -50,6 +50,10 @@ create_constraint_mode \
     -name CM_AES \
     -sdc_files [list constraints/aes_top.sdc]
 
+create_constraint_mode \
+    -name CM_AES_RESET \
+    -sdc_files [list constraints/aes_top_reset.sdc]
+
 # ------------------------------------------------------------
 # Analysis views
 # ------------------------------------------------------------
@@ -63,9 +67,19 @@ create_analysis_view \
     -constraint_mode CM_AES \
     -delay_corner DC_HOLD_FAST
 
+create_analysis_view \
+    -name VIEW_RESET_RECOVERY \
+    -constraint_mode CM_AES_RESET \
+    -delay_corner DC_SETUP_SLOW
+
+create_analysis_view \
+    -name VIEW_RESET_REMOVAL \
+    -constraint_mode CM_AES_RESET \
+    -delay_corner DC_HOLD_FAST
+
 # ------------------------------------------------------------
 # Active setup/hold views
 # ------------------------------------------------------------
 set_analysis_view \
-    -setup [list VIEW_SETUP] \
-    -hold  [list VIEW_HOLD]
+    -setup [list VIEW_SETUP VIEW_RESET_RECOVERY] \
+    -hold  [list VIEW_HOLD VIEW_RESET_REMOVAL]

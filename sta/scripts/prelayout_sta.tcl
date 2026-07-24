@@ -150,22 +150,26 @@ redirect sta/reports/hold_summary.rpt {
 }
 
 redirect sta/reports/drv.rpt {
- report_constraint -all_violators
+    report_constraint \
+        -view VIEW_SETUP \
+        -all_violators
 }
 
 redirect sta/reports/reset_recovery.rpt {
     report_timing \
-        -view VIEW_SETUP \
+        -view VIEW_RESET_RECOVERY \
         -check_type recovery \
         -max_paths 20 \
         -path_type full_clock
 }
 
 redirect sta/reports/reset_removal.rpt {
-    report_constraint \
-        -view VIEW_HOLD \
+    report_timing \
+        -view VIEW_RESET_REMOVAL \
         -early \
-        -all_violators
+        -from [get_ports $::env(RESET_PORT)] \
+        -max_paths 20 \
+        -path_type full_clock
 }
 
 # >>> AES128 AUTO COMPLETION BLOCK BEGIN >>>
