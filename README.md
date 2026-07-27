@@ -1,4 +1,4 @@
-# FOR ACADEMIC PURPOSES ONLY#
+# FOR ACADEMIC PURPOSES ONLY
 # AES-128 ASIC RTL-to-GDSII
 
 Academic implementation of an AES-128 encryption core from synthesizable
