@@ -32,3 +32,9 @@ physical_design_gpdk045/checkpoints/
 physical_design_gpdk045/logs/
 physical_design_gpdk045/checkDesign/
 physical_design_gpdk045/timingReports/
+
+# Local Word reports / documents (do not commit to GitHub)
+*.docx
+*.doc
+~$*.docx
+~$*.doc
